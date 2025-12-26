@@ -298,7 +298,7 @@ const RateList: React.FC = () => {
                 <h2 className="text-xs sm:text-lg font-bold uppercase tracking-widest text-white">{table.title}</h2>
                 <MapPin className="h-4 w-4 sm:h-5 sm:w-5 text-amber-500 flex-shrink-0 ml-2" />
               </div>
-              <div className="overflow-x-auto scrollbar-hide">
+              <div className="overflow-x-auto">
                 <table className="min-w-full divide-y divide-stone-200 border-collapse">
                   <thead className="bg-stone-100">
                     <tr>
@@ -306,7 +306,7 @@ const RateList: React.FC = () => {
                         <th 
                           key={hIdx} 
                           className={`px-4 sm:px-8 py-3 sm:py-5 text-left text-[10px] sm:text-sm font-black text-stone-900 uppercase tracking-widest whitespace-nowrap 
-                            ${hIdx === 0 ? 'sticky left-0 bg-stone-100 z-10 min-w-[160px] sm:min-w-[400px] shadow-[4px_0_10px_-4px_rgba(0,0,0,0.1)]' : ''}`}
+                            ${hIdx === 0 ? 'sticky left-0 bg-stone-100 z-10 min-w-[140px] sm:min-w-[400px] shadow-[2px_0_10px_-4px_rgba(0,0,0,0.1)]' : ''}`}
                         >
                           {header}
                         </th>
@@ -319,8 +319,8 @@ const RateList: React.FC = () => {
                         {row.map((cell, cIdx) => (
                           <td 
                             key={cIdx} 
-                            className={`px-4 sm:px-8 py-4 sm:py-6 text-sm sm:text-base whitespace-nowrap lg:whitespace-normal
-                              ${cIdx === 0 ? 'sticky left-0 bg-white group-hover:bg-amber-50 z-10 font-black text-stone-950 shadow-[4px_0_10px_-4px_rgba(0,0,0,0.1)] min-w-[160px] sm:min-w-[400px]' : 'text-stone-900 font-medium'}`}
+                            className={`px-4 sm:px-8 py-4 sm:py-6 text-sm sm:text-base whitespace-normal
+                              ${cIdx === 0 ? 'sticky left-0 bg-white group-hover:bg-amber-50 z-10 font-black text-stone-950 shadow-[2px_0_10px_-4px_rgba(0,0,0,0.1)] min-w-[140px] sm:min-w-[400px]' : 'text-stone-900 font-medium whitespace-nowrap'}`}
                           >
                             {cIdx > 1 && cell !== "" ? (
                                 <span className="flex items-center">
@@ -363,11 +363,11 @@ const RateList: React.FC = () => {
                     </ul>
                 </div>
                 
-                <div className="overflow-x-auto border border-stone-300 shadow-lg animate-scale-in scrollbar-hide">
+                <div className="overflow-x-auto border border-stone-300 shadow-lg animate-scale-in">
                     <table className="min-w-full divide-y divide-stone-200 border-collapse">
                         <thead className="bg-stone-900">
                             <tr>
-                                <th className="sticky left-0 bg-stone-900 z-10 px-6 sm:px-8 py-4 sm:py-6 text-left text-xs sm:text-base font-black text-white uppercase tracking-widest whitespace-nowrap shadow-[4px_0_10px_-4px_rgba(0,0,0,0.5)]">Fleet Category</th>
+                                <th className="sticky left-0 bg-stone-900 z-10 px-6 sm:px-8 py-4 sm:py-6 text-left text-xs sm:text-base font-black text-white uppercase tracking-widest whitespace-nowrap shadow-[2px_0_10px_-4px_rgba(0,0,0,0.5)]">Fleet Category</th>
                                 <th className="px-6 sm:px-8 py-4 sm:py-6 text-left text-xs sm:text-base font-black text-white uppercase tracking-widest whitespace-nowrap">Pricing Model</th>
                                 <th className="px-6 sm:px-8 py-4 sm:py-6 text-left text-xs sm:text-base font-black text-white uppercase tracking-widest whitespace-nowrap">Pax Capacity</th>
                             </tr>
@@ -381,7 +381,7 @@ const RateList: React.FC = () => {
                                 ["Mini Bus", "2.5x Base", "15 – 25 Pax"]
                             ].map((item, idx) => (
                                 <tr key={idx} className="hover:bg-stone-50 transition-colors">
-                                    <td className="sticky left-0 bg-white hover:bg-stone-50 z-10 px-6 sm:px-8 py-4 sm:py-5 text-sm sm:text-base font-black text-stone-950 whitespace-nowrap shadow-[4px_0_10px_-4px_rgba(0,0,0,0.1)]">{item[0]}</td>
+                                    <td className="sticky left-0 bg-white hover:bg-stone-50 z-10 px-6 sm:px-8 py-4 sm:py-5 text-sm sm:text-base font-black text-stone-950 whitespace-nowrap shadow-[2px_0_10px_-4px_rgba(0,0,0,0.1)]">{item[0]}</td>
                                     <td className="px-6 sm:px-8 py-4 sm:py-5 text-sm sm:text-base text-stone-800 font-bold whitespace-nowrap">{item[1]}</td>
                                     <td className="px-6 sm:px-8 py-4 sm:py-5 text-sm sm:text-base text-amber-900 font-black whitespace-nowrap">{item[2]}</td>
                                 </tr>
