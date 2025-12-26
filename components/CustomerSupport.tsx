@@ -91,6 +91,7 @@ const CustomerSupport: React.FC = () => {
                   <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-stone-400 mb-2">Direct Line</h3>
                   <p className="text-xl font-serif text-stone-900 hover:text-amber-700 cursor-pointer transition-colors">+977 985-1026024</p>
                   <p className="text-xl font-serif text-stone-900 hover:text-amber-700 cursor-pointer transition-colors">+977 984-1157765</p>
+                  <p className="text-xl font-serif text-stone-900 hover:text-amber-700 cursor-pointer transition-colors">+977 970-9999099</p>
                 </div>
               </div>
 

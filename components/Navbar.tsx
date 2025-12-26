@@ -46,7 +46,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, activePage, scrolled, sessi
         <div className="max-w-7xl mx-auto flex justify-center items-center">
           <p className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] flex items-center animate-shimmer mobile-marquee px-4">
             <span className="whitespace-nowrap flex items-center">
-              ANY TIME VEHICLE SERVICE , For Enquiry OR BOOKING :- +977 9851026024, +977 9841157765
+              ANY TIME VEHICLE SERVICE , For Enquiry OR BOOKING :- +977 9851026024, +977 9841157765, +977 9709999099
             </span>
           </p>
         </div>
