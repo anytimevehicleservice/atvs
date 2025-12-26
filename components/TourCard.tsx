@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { Tour } from '../types';
 import { MapPin, ArrowRight } from 'lucide-react';
@@ -15,6 +16,8 @@ const TourCard: React.FC<TourCardProps> = ({ tour, onSelect }) => {
           src={tour.imageUrl} 
           alt={tour.title} 
           className="w-full h-full object-contain transform group-hover:scale-105 transition-transform duration-700"
+          loading="lazy"
+          decoding="async"
         />
         <div className="absolute inset-0 bg-stone-900/5 group-hover:bg-transparent transition-colors"></div>
         <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-stone-900 shadow-md">

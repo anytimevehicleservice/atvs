@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { ArrowLeft, Loader2, AlertCircle } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
@@ -35,8 +36,8 @@ const Login: React.FC<LoginProps> = ({ onNavigate }) => {
   };
 
   return (
-    <div className="min-h-screen flex bg-stone-50">
-      {/* Left Side - Image */}
+    <div className="min-h-[100svh] flex bg-stone-50">
+      {/* Left Side - Image (Hidden on Mobile) */}
       <div className="hidden lg:block lg:w-1/2 relative overflow-hidden">
         <img 
           src="https://res.cloudinary.com/dolg49ujj/image/upload/v1766657684/bus_bssobv.jpg" 
@@ -62,23 +63,32 @@ const Login: React.FC<LoginProps> = ({ onNavigate }) => {
       </div>
 
       {/* Right Side - Form */}
-      <div className="w-full lg:w-1/2 flex items-center justify-center p-8 sm:p-12 lg:p-24 relative">
+      <div className="w-full lg:w-1/2 flex items-center justify-center p-6 sm:p-12 lg:p-24 relative overflow-y-auto">
         <button 
           onClick={() => onNavigate('home')}
-          className="absolute top-8 left-8 lg:top-12 lg:left-12 flex items-center text-stone-900 hover:text-amber-700 transition-colors uppercase tracking-widest text-xs font-bold bg-white/50 backdrop-blur-sm px-4 py-2 border border-stone-200 shadow-sm"
+          className="absolute top-6 left-6 lg:top-12 lg:left-12 flex items-center text-stone-900 hover:text-amber-700 transition-colors uppercase tracking-widest text-[10px] font-bold bg-white/80 backdrop-blur-sm px-4 py-2 border border-stone-200 shadow-sm z-20"
         >
-          <ArrowLeft className="h-4 w-4 mr-2" />
-          Back to Home
+          <ArrowLeft className="h-3 w-3 mr-2" />
+          Back
         </button>
 
-        <div className="w-full max-w-md">
-          <div className="mb-10">
-            <h1 className="text-4xl font-serif text-stone-900 mb-2">Login</h1>
-            <p className="text-stone-500 font-light">Enter your credentials to access your ATVS account.</p>
+        <div className="w-full max-w-md mt-16 lg:mt-0">
+          {/* Mobile Logo Branding */}
+          <div className="lg:hidden mb-8 flex justify-start">
+             <img 
+               src="https://res.cloudinary.com/dolg49ujj/image/upload/v1766659933/atvs_log_stp7ih.png" 
+               alt="ATVS Logo" 
+               className="h-16 w-auto object-contain"
+             />
+          </div>
+
+          <div className="mb-8 sm:mb-10">
+            <h1 className="text-3xl sm:text-4xl font-serif text-stone-900 mb-2">Login</h1>
+            <p className="text-stone-500 font-light text-sm">Enter your credentials to access your ATVS account.</p>
           </div>
 
           {error && (
-            <div className="mb-6 p-4 bg-red-50 border border-red-200 flex items-start rounded-md">
+            <div className="mb-6 p-4 bg-red-50 border border-red-200 flex items-start">
               <AlertCircle className="h-5 w-5 text-red-500 mr-2 flex-shrink-0 mt-0.5" />
               <p className="text-sm text-red-700">{error}</p>
             </div>
@@ -87,28 +97,28 @@ const Login: React.FC<LoginProps> = ({ onNavigate }) => {
           <form onSubmit={handleLogin}>
             <div className="space-y-6">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-widest text-stone-500 mb-2">Email Address</label>
+                <label className="block text-[10px] font-bold uppercase tracking-widest text-stone-500 mb-1.5">Email Address</label>
                 <input 
                   type="email" 
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  className="w-full bg-white border-b border-stone-300 py-3 text-stone-900 focus:outline-none focus:border-stone-900 transition-colors placeholder-stone-300" 
+                  className="w-full bg-white border-b border-stone-300 py-2.5 text-stone-900 focus:outline-none focus:border-stone-900 transition-colors placeholder-stone-300 text-sm" 
                   placeholder="name@example.com"
                 />
               </div>
               
               <div>
-                <div className="flex justify-between items-center mb-2">
-                   <label className="block text-xs font-bold uppercase tracking-widest text-stone-500">Password</label>
-                   <button type="button" className="text-xs text-stone-400 hover:text-stone-900">Forgot Password?</button>
+                <div className="flex justify-between items-center mb-1.5">
+                   <label className="block text-[10px] font-bold uppercase tracking-widest text-stone-500">Password</label>
+                   <button type="button" className="text-[10px] text-stone-400 hover:text-stone-900 transition-colors">Forgot Password?</button>
                 </div>
                 <input 
                   type="password" 
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
-                  className="w-full bg-white border-b border-stone-300 py-3 text-stone-900 focus:outline-none focus:border-stone-900 transition-colors placeholder-stone-300" 
+                  className="w-full bg-white border-b border-stone-300 py-2.5 text-stone-900 focus:outline-none focus:border-stone-900 transition-colors placeholder-stone-300 text-sm" 
                   placeholder="••••••••"
                 />
               </div>
@@ -116,14 +126,14 @@ const Login: React.FC<LoginProps> = ({ onNavigate }) => {
               <button 
                 type="submit"
                 disabled={loading}
-                className="w-full bg-stone-900 text-white font-bold uppercase tracking-widest py-4 text-xs hover:bg-amber-700 transition-colors shadow-lg disabled:opacity-70 disabled:cursor-not-allowed flex justify-center items-center"
+                className="w-full bg-stone-900 text-white font-bold uppercase tracking-widest py-4 text-xs hover:bg-amber-700 transition-colors shadow-lg disabled:opacity-70 disabled:cursor-not-allowed flex justify-center items-center mt-4"
               >
                 {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Sign In'}
               </button>
             </div>
           </form>
 
-          <div className="mt-10 text-center border-t border-stone-200 pt-8">
+          <div className="mt-8 text-center border-t border-stone-200 pt-8">
             <p className="text-stone-500 font-light text-sm">
               Not a member yet?{' '}
               <button 

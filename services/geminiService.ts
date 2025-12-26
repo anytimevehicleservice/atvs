@@ -1,8 +1,6 @@
-import { GoogleGenAI, Type, Schema } from "@google/genai";
-import { MOCK_VEHICLES, MOCK_TOURS } from "../constants";
 
-// Initialize Gemini Client
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+import { GoogleGenAI, Type } from "@google/genai";
+import { MOCK_VEHICLES, MOCK_TOURS } from "../constants";
 
 // Simplified context for accuracy
 const vehicleContext = MOCK_VEHICLES.map(v => ({
@@ -49,7 +47,7 @@ Rules for Recommendation:
 15. Always provide the ID of the recommended tour and maintain an elegant, professional tone.
 `;
 
-const responseSchema: Schema = {
+const responseSchema = {
   type: Type.OBJECT,
   properties: {
     answer: {
@@ -71,6 +69,8 @@ const responseSchema: Schema = {
 };
 
 export const getGeminiRecommendation = async (userMessage: string) => {
+  // Fix: Create a new GoogleGenAI instance right before making an API call to ensure use of up-to-date API key
+  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
   try {
     const result = await ai.models.generateContent({
       model: "gemini-3-flash-preview",
@@ -83,8 +83,9 @@ export const getGeminiRecommendation = async (userMessage: string) => {
       }
     });
 
+    // Fix: result.text is a property, not a method; use trim for safety
     if (result.text) {
-      return JSON.parse(result.text);
+      return JSON.parse(result.text.trim());
     }
     return { answer: "I'm having trouble connecting right now.", recommendedVehicleIds: [], recommendedTourIds: [] };
   } catch (error) {

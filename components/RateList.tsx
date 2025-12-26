@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { Info, Calculator, MapPin, Clock, ShieldCheck, Fuel } from 'lucide-react';
 
@@ -261,20 +262,20 @@ const RateList: React.FC = () => {
   ];
 
   return (
-    <div className="pt-32 pb-24 bg-stone-50">
+    <div className="pt-24 sm:pt-32 pb-24 bg-stone-50">
       {/* Breadcrumb & Header */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16 animate-fade-in-up">
-        <nav className="flex mb-6 text-sm font-black uppercase tracking-widest text-stone-600">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 sm:mb-16 animate-fade-in-up">
+        <nav className="flex mb-4 sm:mb-6 text-[10px] sm:text-sm font-black uppercase tracking-widest text-stone-600">
             <span className="hover:text-amber-700 cursor-pointer transition-colors">Home</span>
             <span className="mx-2">—</span>
             <span className="text-stone-900">Vehicle Rental Rate List Nepal</span>
         </nav>
-        <h1 className="text-5xl md:text-7xl font-serif text-stone-900 mb-8 leading-tight max-w-5xl">
+        <h1 className="text-3xl sm:text-5xl md:text-7xl font-serif text-stone-900 mb-6 sm:mb-8 leading-tight max-w-5xl">
           Competitive <br/> <span className="italic text-amber-700">Vehicle Rental Rates in Nepal</span>
         </h1>
-        <div className="w-24 h-1.5 bg-amber-700 mb-12"></div>
+        <div className="w-16 sm:w-24 h-1 sm:h-1.5 bg-amber-700 mb-8 sm:mb-12"></div>
         
-        <div className="space-y-8 text-xl text-stone-800 font-normal leading-relaxed max-w-5xl">
+        <div className="space-y-6 sm:space-y-8 text-base sm:text-xl text-stone-800 font-normal leading-relaxed max-w-5xl">
             <p>
                 Navigating <strong className="font-bold text-stone-950">vehicle rental in Nepal</strong> costs is a primary concern for savvy travelers. At AnyTimeVehicleService (ATVS), we offer transparent, competitive pricing through our comprehensive <strong className="font-bold text-stone-950">tourist vehicle rate list</strong>. Whether you're planning a corporate event or a mountain expedition, we provide premium value with the possibility of bespoke discounts for extended rentals.
             </p>
@@ -286,23 +287,27 @@ const RateList: React.FC = () => {
 
       {/* Main Rates Section */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 animate-fade-in-up animation-delay-200">
-        <div className="text-center mb-16">
-            <h2 className="text-3xl font-serif text-stone-900 uppercase tracking-widest border-y border-stone-300 py-6 inline-block">Official Route Tabulation</h2>
+        <div className="text-center mb-10 sm:mb-16">
+            <h2 className="text-xl sm:text-3xl font-serif text-stone-900 uppercase tracking-widest border-y border-stone-300 py-4 sm:py-6 inline-block">Official Route Tabulation</h2>
         </div>
 
-        <div className="space-y-16">
+        <div className="space-y-12 sm:space-y-16">
           {rateData.map((table, tIdx) => (
             <div key={tIdx} className="bg-white border border-stone-200 shadow-md overflow-hidden animate-fade-in-up" style={{ animationDelay: `${200 + tIdx * 100}ms` }}>
-              <div className="bg-stone-900 px-8 py-6 flex items-center justify-between">
-                <h2 className="text-lg font-bold uppercase tracking-widest text-white">{table.title}</h2>
-                <MapPin className="h-5 w-5 text-amber-500" />
+              <div className="bg-stone-900 px-4 sm:px-8 py-4 sm:py-6 flex items-center justify-between">
+                <h2 className="text-xs sm:text-lg font-bold uppercase tracking-widest text-white">{table.title}</h2>
+                <MapPin className="h-4 w-4 sm:h-5 sm:w-5 text-amber-500 flex-shrink-0 ml-2" />
               </div>
-              <div className="overflow-x-auto">
-                <table className="min-w-full divide-y divide-stone-200">
+              <div className="overflow-x-auto scrollbar-hide">
+                <table className="min-w-full divide-y divide-stone-200 border-collapse">
                   <thead className="bg-stone-100">
                     <tr>
                       {table.headers.map((header, hIdx) => (
-                        <th key={hIdx} className={`px-8 py-5 text-left text-sm font-black text-stone-900 uppercase tracking-widest ${hIdx === 0 ? 'min-w-[400px]' : ''}`}>
+                        <th 
+                          key={hIdx} 
+                          className={`px-4 sm:px-8 py-3 sm:py-5 text-left text-[10px] sm:text-sm font-black text-stone-900 uppercase tracking-widest whitespace-nowrap 
+                            ${hIdx === 0 ? 'sticky left-0 bg-stone-100 z-10 min-w-[160px] sm:min-w-[400px] shadow-[4px_0_10px_-4px_rgba(0,0,0,0.1)]' : ''}`}
+                        >
                           {header}
                         </th>
                       ))}
@@ -312,10 +317,14 @@ const RateList: React.FC = () => {
                     {table.rows.map((row, rIdx) => (
                       <tr key={rIdx} className="hover:bg-amber-50 transition-colors group">
                         {row.map((cell, cIdx) => (
-                          <td key={cIdx} className={`px-8 py-6 text-base ${cIdx === 0 ? 'font-black text-stone-950' : 'text-stone-900 font-medium'}`}>
+                          <td 
+                            key={cIdx} 
+                            className={`px-4 sm:px-8 py-4 sm:py-6 text-sm sm:text-base whitespace-nowrap lg:whitespace-normal
+                              ${cIdx === 0 ? 'sticky left-0 bg-white group-hover:bg-amber-50 z-10 font-black text-stone-950 shadow-[4px_0_10px_-4px_rgba(0,0,0,0.1)] min-w-[160px] sm:min-w-[400px]' : 'text-stone-900 font-medium'}`}
+                          >
                             {cIdx > 1 && cell !== "" ? (
                                 <span className="flex items-center">
-                                    <span className="text-xs mr-1.5 opacity-80 font-black text-stone-600">NPR</span>
+                                    <span className="text-[10px] sm:text-xs mr-1 sm:mr-1.5 opacity-80 font-black text-stone-600">NPR</span>
                                     <span className="group-hover:text-amber-900 font-black transition-colors">{cell}</span>
                                 </span>
                             ) : cell}
@@ -331,36 +340,36 @@ const RateList: React.FC = () => {
         </div>
 
         {/* Things to Consider */}
-        <div className="mt-32 pt-20 border-t border-stone-200 animate-fade-in-up">
-            <div className="flex items-center space-x-4 mb-16">
-                <Info className="h-10 w-10 text-amber-700" />
-                <h2 className="text-5xl font-serif text-stone-900">Rental Terms & conditions</h2>
+        <div className="mt-20 sm:mt-32 pt-16 sm:pt-20 border-t border-stone-200 animate-fade-in-up">
+            <div className="flex items-center space-x-3 sm:space-x-4 mb-10 sm:mb-16">
+                <Info className="h-8 w-8 sm:h-10 sm:w-10 text-amber-700 flex-shrink-0" />
+                <h2 className="text-3xl sm:text-5xl font-serif text-stone-900">Rental Terms & conditions</h2>
             </div>
             
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 mb-20">
-                <div className="space-y-8">
-                    <p className="text-xl text-stone-800 font-normal leading-relaxed">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-16 mb-16 sm:mb-20">
+                <div className="space-y-6 sm:space-y-8">
+                    <p className="text-base sm:text-xl text-stone-800 font-normal leading-relaxed">
                         To ensure the highest quality of <strong className="font-bold text-stone-950">tours and travels in Nepal</strong>, please review our standard rental conditions before finalizing your reservation.
                     </p>
-                    <ul className="space-y-6">
+                    <ul className="space-y-4 sm:space-y-6">
                         <li className="flex items-start">
-                            <Clock className="h-6 w-6 text-amber-700 mr-4 flex-shrink-0 mt-0.5" />
-                            <span className="text-lg text-stone-900 font-bold">Minimum half-day disposal (4 hours) applies to all vehicle types.</span>
+                            <Clock className="h-5 w-5 sm:h-6 sm:w-6 text-amber-700 mr-3 sm:mr-4 flex-shrink-0 mt-0.5" />
+                            <span className="text-sm sm:text-lg text-stone-900 font-bold">Minimum half-day disposal (4 hours) applies to all vehicle types.</span>
                         </li>
                         <li className="flex items-start">
-                            <MapPin className="h-6 w-6 text-amber-700 mr-4 flex-shrink-0 mt-0.5" />
-                            <span className="text-lg text-stone-900 font-bold">Late-night operations: Transfers after 8 PM incur a 1.5x multiplier; midnight services are doubled.</span>
+                            <MapPin className="h-5 w-5 sm:h-6 sm:w-6 text-amber-700 mr-3 sm:mr-4 flex-shrink-0 mt-0.5" />
+                            <span className="text-sm sm:text-lg text-stone-900 font-bold">Late-night operations: Transfers after 8 PM incur a 1.5x multiplier; midnight services are doubled.</span>
                         </li>
                     </ul>
                 </div>
                 
-                <div className="overflow-hidden border border-stone-300 shadow-lg animate-scale-in">
-                    <table className="min-w-full divide-y divide-stone-200">
+                <div className="overflow-x-auto border border-stone-300 shadow-lg animate-scale-in scrollbar-hide">
+                    <table className="min-w-full divide-y divide-stone-200 border-collapse">
                         <thead className="bg-stone-900">
                             <tr>
-                                <th className="px-8 py-6 text-left text-base font-black text-white uppercase tracking-widest">Fleet Category</th>
-                                <th className="px-8 py-6 text-left text-base font-black text-white uppercase tracking-widest">Pricing Model</th>
-                                <th className="px-8 py-6 text-left text-base font-black text-white uppercase tracking-widest">Pax Capacity</th>
+                                <th className="sticky left-0 bg-stone-900 z-10 px-6 sm:px-8 py-4 sm:py-6 text-left text-xs sm:text-base font-black text-white uppercase tracking-widest whitespace-nowrap shadow-[4px_0_10px_-4px_rgba(0,0,0,0.5)]">Fleet Category</th>
+                                <th className="px-6 sm:px-8 py-4 sm:py-6 text-left text-xs sm:text-base font-black text-white uppercase tracking-widest whitespace-nowrap">Pricing Model</th>
+                                <th className="px-6 sm:px-8 py-4 sm:py-6 text-left text-xs sm:text-base font-black text-white uppercase tracking-widest whitespace-nowrap">Pax Capacity</th>
                             </tr>
                         </thead>
                         <tbody className="bg-white divide-y divide-stone-100">
@@ -372,9 +381,9 @@ const RateList: React.FC = () => {
                                 ["Mini Bus", "2.5x Base", "15 – 25 Pax"]
                             ].map((item, idx) => (
                                 <tr key={idx} className="hover:bg-stone-50 transition-colors">
-                                    <td className="px-8 py-5 text-base font-black text-stone-950">{item[0]}</td>
-                                    <td className="px-8 py-5 text-base text-stone-800 font-bold">{item[1]}</td>
-                                    <td className="px-8 py-5 text-base text-amber-900 font-black">{item[2]}</td>
+                                    <td className="sticky left-0 bg-white hover:bg-stone-50 z-10 px-6 sm:px-8 py-4 sm:py-5 text-sm sm:text-base font-black text-stone-950 whitespace-nowrap shadow-[4px_0_10px_-4px_rgba(0,0,0,0.1)]">{item[0]}</td>
+                                    <td className="px-6 sm:px-8 py-4 sm:py-5 text-sm sm:text-base text-stone-800 font-bold whitespace-nowrap">{item[1]}</td>
+                                    <td className="px-6 sm:px-8 py-4 sm:py-5 text-sm sm:text-base text-amber-900 font-black whitespace-nowrap">{item[2]}</td>
                                 </tr>
                             ))}
                         </tbody>

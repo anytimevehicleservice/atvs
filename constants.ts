@@ -1,46 +1,56 @@
+
 import { Vehicle, VehicleCategory, Tour } from './types';
+
+// Cloudinary transformation helper
+const optimizeUrl = (url: string, width: number = 800) => {
+  if (url.includes('cloudinary.com')) {
+    // Insert f_auto,q_auto and width parameters into the URL
+    return url.replace('/upload/', `/upload/f_auto,q_auto,w_${width}/`);
+  }
+  return url;
+};
 
 export const MOCK_VEHICLES: Vehicle[] = [
   {
     id: 'car',
     model: 'Car',
     category: VehicleCategory.CAR,
-    imageUrl: 'https://res.cloudinary.com/dolg49ujj/image/upload/e_trim/v1766479269/1_jum4f5.png',
+    imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/e_trim/v1766479269/1_jum4f5.png', 600),
     subCategories: ['Sedan', 'Hatchback', 'SUV']
   },
   {
     id: 'van',
     model: 'Van',
     category: VehicleCategory.VAN,
-    imageUrl: 'https://res.cloudinary.com/dolg49ujj/image/upload/e_trim/v1766480171/srm_rrz73y.png',
+    imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/e_trim/v1766480171/srm_rrz73y.png', 600),
     subCategories: ['4 Seater', '7 Seater', '11 Seater']
   },
   {
     id: 'hiace',
     model: 'Hiace',
     category: VehicleCategory.VAN,
-    imageUrl: 'https://res.cloudinary.com/dolg49ujj/image/upload/e_trim/v1766480411/hiace_eemeeq.png',
+    imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/e_trim/v1766480411/hiace_eemeeq.png', 600),
     subCategories: ['Nissan', 'Toyota', 'EV']
   },
   {
     id: 'jeep',
     model: 'Jeep',
     category: VehicleCategory.JEEP,
-    imageUrl: 'https://res.cloudinary.com/dolg49ujj/image/upload/e_trim/v1766480730/jeep_qarppv.png',
+    imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/e_trim/v1766480730/jeep_qarppv.png', 600),
     subCategories: ['Scorpio', 'Toyota', 'Isuzu', 'Ford', 'Nissan']
   },
   {
     id: 'coaster',
     model: 'Coaster',
     category: VehicleCategory.BUS,
-    imageUrl: 'https://res.cloudinary.com/dolg49ujj/image/upload/e_trim/v1766480671/coaster_jrtgv7.png',
+    imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/e_trim/v1766480671/coaster_jrtgv7.png', 600),
     subCategories: ['18 Seater', '20 Seater', '22 Seater']
   },
   {
     id: 'sutlej',
     model: 'Sutlej',
     category: VehicleCategory.BUS,
-    imageUrl: 'https://res.cloudinary.com/dolg49ujj/image/upload/e_trim/v1766481353/sutlej_yguf6l.png',
+    imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/e_trim/v1766481353/sutlej_yguf6l.png', 600),
     subCategories: ['35 Seater']
   }
 ];
@@ -51,7 +61,7 @@ export const MOCK_TOURS: Tour[] = [
     title: 'Ghandruk and Pokhara Tour (4 Days)',
     duration: '4 Days',
     location: 'Annapurna Region & Pokhara',
-    imageUrl: 'https://res.cloudinary.com/dolg49ujj/image/upload/v1766654087/ghpo_etaqex.jpg',
+    imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1766654087/ghpo_etaqex.jpg', 1200),
     description: "Offers a scenic cultural escape to the charming Gurung village of Ghandruk (2,010m) in the Annapurna Conservation Area. This 4-day trip includes immersive Pokhara sightseeing, a jeep ride to Ghandruk, and deep exploration of local traditions, including the historic Gurung Museum. Guests enjoy stunning views of Annapurna I, Dhaulagiri, and Machhapuchhre along with organic Nepali meals and cultural performances.",
     highlights: [
       'Panoramic views of Annapurna and Dhaulagiri ranges',
@@ -95,7 +105,7 @@ export const MOCK_TOURS: Tour[] = [
     title: 'Manthali Tour From Kathmandu',
     duration: '1 Day / Overnight',
     location: 'Ramechhap, Nepal',
-    imageUrl: 'https://res.cloudinary.com/dolg49ujj/image/upload/v1766654581/manthali_er9uky.jpg',
+    imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1766654581/manthali_er9uky.jpg', 1200),
     description: "A scenic 130 km drive from Kathmandu to Manthali, the gateway to Lukla and the Everest region. This route is essential for trekkers seeking reliable flight connections to Lukla, bypassing Kathmandu's weather delays while enjoying the picturesque hills and rivers of Ramechhap.",
     highlights: [
       'Scenic drive along the Araniko Highway with mountain vistas',
@@ -134,7 +144,7 @@ export const MOCK_TOURS: Tour[] = [
     title: 'Dhulikhel and Namobuddha Tour',
     duration: '2 Days',
     location: 'Dhulikhel, Nepal',
-    imageUrl: 'https://res.cloudinary.com/dolg49ujj/image/upload/v1766655430/namobuddha_mov7xh.jpg',
+    imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1766655430/namobuddha_mov7xh.jpg', 1200),
     description: "Dhulikhel (1550m) is one of Nepal's most picturesque hilltops, offering panoramic views of Everest, Ganesh Himal, and Langtang. Historically a trade route to Tibet, it's rich in Newari architecture and home to sacred sites like Namobuddha.",
     highlights: [
       'Mesmerizing views of Everest, Ganesh Himal, and Langtang',
@@ -173,7 +183,7 @@ export const MOCK_TOURS: Tour[] = [
     title: 'Muktinath Jeep Tour (3 Night 4 Days)',
     duration: '4 Days',
     location: 'Mustang, Nepal',
-    imageUrl: 'https://res.cloudinary.com/dolg49ujj/image/upload/v1766503744/muktinath_e9txvl.jpg',
+    imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1766503744/muktinath_e9txvl.jpg', 1200),
     description: "Are you looking a Jeep rental service in kathmandu for Muktinath Jeep Tour? Muktinath temple, at an elevation of 3,800 m is a sacred Hindu and Buddhist pilgrimage site in the Mustang district. 3 nights 4 days Muktinath tour is a perfect short family vacation trip close to nature and culture.",
     highlights: [
       'Sacred Muktinath temple at an altitude of 3,800 m',
@@ -201,7 +211,7 @@ export const MOCK_TOURS: Tour[] = [
     title: 'Sukute Beach Tour From Kathmandu',
     duration: '1-2 Days',
     location: 'Sindhupalchok, Nepal',
-    imageUrl: 'https://res.cloudinary.com/dolg49ujj/image/upload/v1766503438/Sukute-Beach_xuwf4g.jpg',
+    imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1766503438/Sukute-Beach_xuwf4g.jpg', 1200),
     description: "Sukute beach is located in the Sindhupalchok district. The distance is 68 km, taking 1.5 to 2 hours. Enjoy rafting, hikes, or simply relaxing by the Tama Koshi River.",
     highlights: [
       'Tama Koshi River serene beauty',
@@ -224,7 +234,7 @@ export const MOCK_TOURS: Tour[] = [
     title: 'Bhaktapur and Nagarkot Sightseeing (6 hrs)',
     duration: '6 Hours',
     location: 'Bhaktapur & Nagarkot',
-    imageUrl: 'https://res.cloudinary.com/dolg49ujj/image/upload/v1766502393/bhna_yyxomg.jpg',
+    imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1766502393/bhna_yyxomg.jpg', 1200),
     description: "Explore the cultural heritage of Bhaktapur and the breathtaking Himalayan views of Nagarkot in this compact 6-hour tour.",
     highlights: [
       'Nyatapola Temple & 55-Window Palace',
@@ -248,7 +258,7 @@ export const MOCK_TOURS: Tour[] = [
     title: 'Shivapuri Hike drop and pickup',
     duration: 'Day Tour',
     location: 'Shivapuri National Park',
-    imageUrl: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1350&q=80',
+    imageUrl: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=80',
     description: "Shivpuri (32 km from KTM) offers amazing trekking. Best time: March-May and Sept-Dec. Hike lasts 6-7 hours through lush forests.",
     highlights: [
       'Lush green forests and sacred Bagdwar',
@@ -270,7 +280,7 @@ export const MOCK_TOURS: Tour[] = [
     title: 'Dakshinkali, Pharping and Kirtipur sightseeing tour (4 hr)',
     duration: '4 Hours',
     location: 'South Kathmandu',
-    imageUrl: 'https://res.cloudinary.com/dolg49ujj/image/upload/v1766502394/daphki_gpq66g.jpg',
+    imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1766502394/daphki_gpq66g.jpg', 1200),
     description: "Immerse yourself in serenity and historical charm. See Dakshinkali, Pharping, and Kirtipur in just 4 hours.",
     highlights: [
       'Scenic and short drive to Dakshinkali',
@@ -294,7 +304,7 @@ export const MOCK_TOURS: Tour[] = [
     title: 'Patan and Doleshwor Sightseeing (4hr)',
     duration: '4 Hours',
     location: 'Patan & Bhaktapur',
-    imageUrl: 'https://res.cloudinary.com/dolg49ujj/image/upload/v1766655768/doleshwor_cxhpin.jpg',
+    imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1766655768/doleshwor_cxhpin.jpg', 1200),
     description: "Discover the wonders of Patan's regal palaces and find spiritual solace at the revered Doleshwor Mahadeva Temple (Lord Shiva's head).",
     highlights: [
       'Patan Durbar Square regal palaces and temples',
@@ -315,7 +325,7 @@ export const MOCK_TOURS: Tour[] = [
     title: 'Halesi Mahadev Khotang (3 Days)',
     duration: '3 Days',
     location: 'Eastern Nepal',
-    imageUrl: 'https://res.cloudinary.com/dolg49ujj/image/upload/v1766504243/halesi_k6ev4f.jpg',
+    imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1766504243/halesi_k6ev4f.jpg', 1200),
     description: "Haleshi Mahadev in Khotang is a profound spiritual trip. Captivating caves, stunning vistas, and sacred temples await in Eastern Nepal.",
     highlights: [
       'Mystical Halesi-Maratika Cave',
@@ -337,7 +347,7 @@ export const MOCK_TOURS: Tour[] = [
     title: 'Kathmandu Nagarkot Pokhara Tour (5 Days)',
     duration: '5 Days',
     location: 'Central Nepal',
-    imageUrl: 'https://res.cloudinary.com/dolg49ujj/image/upload/v1766502394/kanapo_xqhnuw.jpg',
+    imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1766502394/kanapo_xqhnuw.jpg', 1200),
     description: "The Golden Triangle of Nepal. Experience culture, nature, and hill stations in Kathmandu, Nagarkot, and Pokhara.",
     highlights: [
       'UNESCO Heritage sites of Kathmandu',
@@ -361,7 +371,7 @@ export const MOCK_TOURS: Tour[] = [
     title: 'Kathmandu to Narsima Dham (2 Days)',
     duration: '2 Days',
     location: 'Dhading, Nepal',
-    imageUrl: 'https://res.cloudinary.com/dolg49ujj/image/upload/v1766655643/narshim_xkcybz.jpg',
+    imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1766655643/narshim_xkcybz.jpg', 1200),
     description: "Visit the peaceful Hindu temple dedicated to God Narsima in Salyantaar Dhading, between the Netrawati and Budi Gandaki rivers.",
     highlights: [
       'Sacred Narsima Dham temple',
@@ -382,7 +392,7 @@ export const MOCK_TOURS: Tour[] = [
     title: 'Kathmandu to Kalinchok Tour (3 Days)',
     duration: '3 Days',
     location: 'Dolakha, Nepal',
-    imageUrl: 'https://res.cloudinary.com/dolg49ujj/image/upload/v1766504099/kalinchowk_upxadz.jpg',
+    imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1766504099/kalinchowk_upxadz.jpg', 1200),
     description: "Discover Kalinchok gem. Marvel at Gauri Shankar from its vantage point. Best visited in winter for snow delight.",
     highlights: [
       'Magic of snow-covered Kalinchok (Dec-Feb)',
@@ -404,7 +414,7 @@ export const MOCK_TOURS: Tour[] = [
     title: 'Kathmandu Chitwan Tour (7 Days)',
     duration: '7 Days',
     location: 'Heritage & Jungle',
-    imageUrl: 'https://res.cloudinary.com/dolg49ujj/image/upload/v1766504165/chitwan_vjv7rk.jpg',
+    imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1766504165/chitwan_vjv7rk.jpg', 1200),
     description: "Combine cultural heritage of Kathmandu valley with the wildlife and nature of Chitwan National Park.",
     highlights: [
       'Ancient Kingdoms of KTM, Bhaktapur, Patan',
@@ -428,7 +438,7 @@ export const MOCK_TOURS: Tour[] = [
     title: 'Kathmandu, Pokhara, Lumbini, Tansen, Chitwan & Nagarkot Tour (11 Days)',
     duration: '11 Days',
     location: 'Across Nepal',
-    imageUrl: 'https://res.cloudinary.com/dolg49ujj/image/upload/v1766502395/kpltcn_pcimgs.jpg',
+    imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1766502395/kpltcn_pcimgs.jpg', 1200),
     description: "The ultimate cross-country odyssey. Natural beauty, world heritage sites, and historical monuments across 6 famous cities.",
     highlights: [
       'Trip around all world heritage sites',
@@ -455,7 +465,7 @@ export const MOCK_TOURS: Tour[] = [
     title: 'Kathmandu Nagarkot Tour (5 Days)',
     duration: '5 Days',
     location: 'Heritage & Hilltop',
-    imageUrl: 'https://res.cloudinary.com/dolg49ujj/image/upload/v1766504035/Nagarkot-1_y88xx0.jpg',
+    imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1766504035/Nagarkot-1_y88xx0.jpg', 1200),
     description: "The ideal way to see Kathmandu Valley medieval cities and the Everest vistas in Nagarkot.",
     highlights: [
       'Three medieval cities: KTM, Patan, Bhaktapur',
@@ -478,7 +488,7 @@ export const MOCK_TOURS: Tour[] = [
     title: 'Kathmandu Bandipur Pokhara Tour (7 Days)',
     duration: '7 Days',
     location: 'Scenic Central',
-    imageUrl: 'https://res.cloudinary.com/dolg49ujj/image/upload/v1766502394/kabapo_uif6ci.jpg',
+    imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1766502394/kabapo_uif6ci.jpg', 1200),
     description: "Explore the lake city of Pokhara and the traditional village of Bandipur. Nature beauty meets Newari culture.",
     highlights: [
       'Pokhara at the lap of Annapurna range',
@@ -501,7 +511,7 @@ export const MOCK_TOURS: Tour[] = [
     title: 'Manakamana Darshan Day Tour',
     duration: 'Day Tour',
     location: 'Gorkha, Nepal',
-    imageUrl: 'https://res.cloudinary.com/dolg49ujj/image/upload/v1766503892/manakamana_eihls8.jpg',
+    imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1766503892/manakamana_eihls8.jpg', 1200),
     description: 'Manakamana is a popular Hindu pilgrimage site at 1,300 m. Dedicated to Goddess Bhagwati, believed to fulfill wishes.',
     highlights: ['Exciting Cable Car ride', 'Views of Mt. Manaslu', 'Traditional Pagoda-style temple'],
     itinerary: [
@@ -517,7 +527,7 @@ export const MOCK_TOURS: Tour[] = [
     title: 'Sankhu Nagarkot Changu Narayan Day Tour',
     duration: 'Day Tour',
     location: 'Nagarkot & Bhaktapur',
-    imageUrl: 'https://res.cloudinary.com/dolg49ujj/image/upload/v1766502395/sanach_iqtqqf.jpg',
+    imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1766502395/sanach_iqtqqf.jpg', 1200),
     description: 'Visit ancient Sankhu, Nagarkot for mountain views, and Changu Narayan UNESCO heritage.',
     highlights: ['Ancient historical Sankhu town', 'Nagarkot sunrise vistas', 'Oldest Changu Narayan temple'],
     itinerary: [{ day: 'Day Tour', activity: 'KTM to Sankhu, then Nagarkot, final stop Changu Narayan.' }],
@@ -530,7 +540,7 @@ export const MOCK_TOURS: Tour[] = [
     title: 'Dakshinkali Pharping Kirtipur Day Tour (Full Day)',
     duration: 'Full Day',
     location: 'South Kathmandu',
-    imageUrl: 'https://res.cloudinary.com/dolg49ujj/image/upload/v1766502394/daphki_gpq66g.jpg',
+    imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1766502394/daphki_gpq66g.jpg', 1200),
     description: 'A deep dive into the spiritual southwest. Explore sacred shrines and ancient Newari cities.',
     highlights: ['Dakshinkali sacred shrine', 'Pharping monasteries', 'Kirtipur hilltop vistas'],
     itinerary: [{ day: 'Full Day', activity: 'Morning Dakshinkali. Afternoon Pharping & Kirtipur.' }],
@@ -543,7 +553,7 @@ export const MOCK_TOURS: Tour[] = [
     title: 'Sanga, Bhaktapur and Patan Sightseeing Tour',
     duration: 'Day Tour',
     location: 'Valley Exploration',
-    imageUrl: 'https://res.cloudinary.com/dolg49ujj/image/upload/v1766502394/sabhpa_nynqdu.jpg',
+    imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1766502394/sabhpa_nynqdu.jpg', 1200),
     description: 'See the world’s 2nd tallest Shiva statue and the historic squares of the valley.',
     highlights: ['Sanga Mahadev Statue (143ft)', 'Bhaktapur Newari art', 'Patan museum and squares'],
     itinerary: [{ day: 'Day Tour', activity: 'Sanga first, then Bhaktapur and Patan squares.' }],
@@ -556,7 +566,7 @@ export const MOCK_TOURS: Tour[] = [
     title: 'Chandragiri Swayambhunath Kathmandu Durbar Square Tour',
     duration: 'Day Tour',
     location: 'Kathmandu Valley',
-    imageUrl: 'https://res.cloudinary.com/dolg49ujj/image/upload/v1766502393/csd_vckxlw.jpg',
+    imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1766502393/csd_vckxlw.jpg', 1200),
     description: 'Hilltop views via cable car followed by heritage at Monkey Temple and city center.',
     highlights: ['Chandragiri Cable Car', 'Monkey Temple panoramas', 'Historic Durbar Square'],
     itinerary: [{ day: 'Day Tour', activity: 'Morning Chandragiri. Afternoon Swayambhu & KTM center.' }],
@@ -569,7 +579,7 @@ export const MOCK_TOURS: Tour[] = [
     title: 'Boudhanath Pashupatinath Doleshwor Mahadev Tour',
     duration: 'Day Tour',
     location: 'Religious Circuit',
-    imageUrl: 'https://res.cloudinary.com/dolg49ujj/image/upload/v1766501698/1_gu6hvs.jpg',
+    imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1766501698/1_gu6hvs.jpg', 1200),
     description: 'Visit major destinations of Kathmandu & Bhaktapur city. Recommended for all Hindu and Buddhist seekers.',
     highlights: ['Largest Stupa in Nepal', 'Lord Shiva’s Sacred Pashupati', 'Kedarnath head connection'],
     itinerary: [
@@ -585,7 +595,7 @@ export const MOCK_TOURS: Tour[] = [
     title: 'Muktinath Jeep Tour (4 Night 5 days)',
     duration: '5 Days',
     location: 'Mustang, Nepal',
-    imageUrl: 'https://res.cloudinary.com/dolg49ujj/image/upload/v1766503744/muktinath_e9txvl.jpg',
+    imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1766503744/muktinath_e9txvl.jpg', 1200),
     description: "Are you looking a Jeep rental service in kathmandu for Muktinath Jeep Tour? Muktinath temple, at an elevation of 3,800 m is a sacred Hindu and Buddhist pilgrimage site in the Mustang district. 4 nights 5 days Muktinath tour is a perfect short family vacation trip close to nature and culture.",
     highlights: [
       'Highest-situated Muktinath temple at 3,800 m',

@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { Vehicle } from '../types';
 import { ArrowRight } from 'lucide-react';
@@ -18,6 +19,8 @@ const VehicleCard: React.FC<VehicleCardProps> = ({ vehicle, onSelect, highlight 
           src={vehicle.imageUrl} 
           alt={`${vehicle.model}`} 
           className="w-full h-full object-contain transform group-hover:scale-105 transition-transform duration-700 grayscale-[10%] group-hover:grayscale-0"
+          loading="lazy"
+          decoding="async"
         />
         {highlight && (
            <div className="absolute top-4 left-4 bg-amber-600 text-white px-4 py-1 text-xs font-bold uppercase tracking-widest shadow-lg">
