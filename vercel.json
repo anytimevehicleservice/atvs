@@ -12,10 +12,6 @@
           "value": "application/xml; charset=utf-8"
         },
         {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
           "key": "Cache-Control",
           "value": "public, max-age=0, must-revalidate"
         }
@@ -41,7 +37,11 @@
       "destination": "/robots.txt"
     },
     {
-      "source": "/((?!api/|static/|.*\\..*).*)",
+      "source": "/googlek6uLAmRoL5unJyBxPtgxoGY-_gJWw1mLYtgSpKLE_WA.html",
+      "destination": "/googlek6uLAmRoL5unJyBxPtgxoGY-_gJWw1mLYtgSpKLE_WA.html"
+    },
+    {
+      "source": "/((?!api/|static/|sitemap.xml|robots.txt|.*\\..*).*)",
       "destination": "/index.html"
     }
   ]
