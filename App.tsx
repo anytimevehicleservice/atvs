@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -35,6 +36,30 @@ function App() {
   const [recommendedTourIds, setRecommendedTourIds] = useState<string[]>([]);
   const [scrolled, setScrolled] = useState(false);
   const [session, setSession] = useState<Session | null>(null);
+
+  // Sync state with URL on initial load and back/forward navigation
+  useEffect(() => {
+    const handleLocationChange = () => {
+      const path = window.location.pathname.replace(/^\/|\/$/g, '') || 'home';
+      // Basic check to see if it's a valid internal page
+      const validPages = ['home', 'listing', 'tours', 'rates', 'services', 'about', 'terms', 'privacy', 'booking-policy', 'concierge', 'login', 'register', 'account'];
+      if (validPages.includes(path)) {
+        setActivePage(path);
+      } else if (path.startsWith('tours/')) {
+        const tourId = path.split('/')[1];
+        const tour = MOCK_TOURS.find(t => t.id === tourId);
+        if (tour) {
+          setSelectedTour(tour);
+          setActivePage('tour-detail');
+        }
+      }
+    };
+
+    window.addEventListener('popstate', handleLocationChange);
+    handleLocationChange(); // Check on mount
+
+    return () => window.removeEventListener('popstate', handleLocationChange);
+  }, []);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
@@ -102,8 +127,14 @@ function App() {
     }
   }, [activePage, selectedTour]);
 
-  const handleNavigate = (page: string) => {
+  const handleNavigate = (page: string, tour?: Tour) => {
     setActivePage(page);
+    
+    // Update URL without reloading page
+    const path = page === 'home' ? '/' : `/${page}`;
+    const finalPath = (page === 'tour-detail' && tour) ? `/tours/${tour.id}` : path;
+    window.history.pushState({}, '', finalPath);
+
     if (page !== 'tour-detail') {
       setSelectedTour(null);
     }
@@ -124,7 +155,7 @@ function App() {
 
   const handleSelectTour = (tour: Tour) => {
     setSelectedTour(tour);
-    handleNavigate('tour-detail');
+    handleNavigate('tour-detail', tour);
   };
 
   const handleRecommendation = (vIds: string[], tIds: string[]) => {
