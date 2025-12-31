@@ -41,8 +41,8 @@ function App() {
   useEffect(() => {
     const handleLocationChange = () => {
       const path = window.location.pathname.replace(/^\/|\/$/g, '') || 'home';
-      // Basic check to see if it's a valid internal page
       const validPages = ['home', 'listing', 'tours', 'rates', 'services', 'about', 'terms', 'privacy', 'booking-policy', 'concierge', 'login', 'register', 'account'];
+      
       if (validPages.includes(path)) {
         setActivePage(path);
       } else if (path.startsWith('tours/')) {
@@ -56,7 +56,7 @@ function App() {
     };
 
     window.addEventListener('popstate', handleLocationChange);
-    handleLocationChange(); // Check on mount
+    handleLocationChange();
 
     return () => window.removeEventListener('popstate', handleLocationChange);
   }, []);
@@ -83,7 +83,7 @@ function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // SEO: Dynamic Page Titles and Meta Descriptions
+  // SEO: Dynamic Page Titles, Meta Descriptions, and Canonical Tags
   useEffect(() => {
     const titles: Record<string, string> = {
       home: 'AnyTimeVehicleService | Vehicle Rental & Tours and Travels Nepal',
@@ -119,12 +119,26 @@ function App() {
       account: "Manage your profile and history."
     };
 
+    // Update Page Title
     document.title = titles[activePage] || 'AnyTimeVehicleService | Vehicle Rental Nepal';
 
+    // Update Meta Description
     const metaDescription = document.querySelector('meta[name="description"]');
     if (metaDescription) {
       metaDescription.setAttribute('content', descriptions[activePage] || descriptions['home']);
     }
+
+    // Update Canonical URL
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
+    }
+    
+    const path = window.location.pathname;
+    canonical.setAttribute('href', `https://atvs.com.np${path === '/' ? '' : path}`);
+
   }, [activePage, selectedTour]);
 
   const handleNavigate = (page: string, tour?: Tour) => {
