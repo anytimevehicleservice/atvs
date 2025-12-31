@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://atvs.com.np/sitemap.xml
