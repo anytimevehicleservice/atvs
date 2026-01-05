@@ -25,7 +25,6 @@ import RateList from './components/RateList';
 import { MOCK_VEHICLES, MOCK_TOURS } from './constants';
 import { Vehicle, VehicleCategory, Tour } from './types';
 import { supabase } from './lib/supabaseClient';
-import { Session } from '@supabase/supabase-js';
 
 function App() {
   const [activePage, setActivePage] = useState<string>('home');
@@ -35,23 +34,51 @@ function App() {
   const [recommendedVehicleIds, setRecommendedVehicleIds] = useState<string[]>([]);
   const [recommendedTourIds, setRecommendedTourIds] = useState<string[]>([]);
   const [scrolled, setScrolled] = useState(false);
-  const [session, setSession] = useState<Session | null>(null);
+  const [session, setSession] = useState<any | null>(null);
+
+  // Helper to safely update history without crashing in blob environments
+  const safeUpdateHistory = (path: string, method: 'push' | 'replace' = 'push') => {
+    try {
+      // Browsers block history updates from blob: URLs to regular paths
+      if (window.location.protocol === 'blob:') return;
+      
+      if (method === 'push') {
+        window.history.pushState({}, '', path);
+      } else {
+        window.history.replaceState({}, '', path);
+      }
+    } catch (err) {
+      console.warn("History API update skipped:", err);
+    }
+  };
 
   // Sync state with URL on initial load and back/forward navigation
   useEffect(() => {
     const handleLocationChange = () => {
-      const path = window.location.pathname.replace(/^\/|\/$/g, '') || 'home';
-      const validPages = ['home', 'listing', 'tours', 'rates', 'services', 'about', 'terms', 'privacy', 'booking-policy', 'concierge', 'login', 'register', 'account'];
-      
-      if (validPages.includes(path)) {
-        setActivePage(path);
-      } else if (path.startsWith('tours/')) {
-        const tourId = path.split('/')[1];
-        const tour = MOCK_TOURS.find(t => t.id === tourId);
-        if (tour) {
-          setSelectedTour(tour);
-          setActivePage('tour-detail');
+      try {
+        const path = window.location.pathname.replace(/^\/|\/$/g, '') || 'home';
+        const validPages = ['home', 'listing', 'tours', 'rates', 'services', 'about', 'terms', 'privacy', 'booking-policy', 'concierge', 'login', 'register', 'account'];
+        
+        if (validPages.includes(path)) {
+          setActivePage(path);
+        } else if (path.startsWith('tours/')) {
+          const tourId = path.split('/')[1];
+          const tour = MOCK_TOURS.find(t => t.id === tourId);
+          if (tour) {
+            setSelectedTour(tour);
+            setActivePage('tour-detail');
+          } else {
+            safeUpdateHistory('/', 'replace');
+            setActivePage('home');
+          }
+        } else {
+          safeUpdateHistory('/', 'replace');
+          setActivePage('home');
         }
+      } catch (err) {
+        console.error("Navigation error:", err);
+        safeUpdateHistory('/', 'replace');
+        setActivePage('home');
       }
     };
 
@@ -62,13 +89,15 @@ function App() {
   }, []);
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }) => {
+    (supabase.auth as any).getSession().then(({ data: { session } }: any) => {
       setSession(session);
+    }).catch((err: any) => {
+      console.error("Supabase session fetch error:", err);
     });
 
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
+    } = (supabase.auth as any).onAuthStateChange((_event: any, session: any) => {
       setSession(session);
     });
 
@@ -79,7 +108,7 @@ function App() {
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -119,43 +148,45 @@ function App() {
       account: "Manage your profile and history."
     };
 
-    // Update Page Title
     document.title = titles[activePage] || 'AnyTimeVehicleService | Vehicle Rental Nepal';
 
-    // Update Meta Description
     const metaDescription = document.querySelector('meta[name="description"]');
     if (metaDescription) {
       metaDescription.setAttribute('content', descriptions[activePage] || descriptions['home']);
     }
 
-    // Update Canonical URL
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
+    // Only set canonical if on production origin
+    if (window.location.protocol !== 'blob:') {
+      let canonical = document.querySelector('link[rel="canonical"]');
+      if (!canonical) {
+        canonical = document.createElement('link');
+        canonical.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonical);
+      }
+      const path = window.location.pathname;
+      canonical.setAttribute('href', `https://atvs.com.np${path === '/' ? '' : path}`);
     }
-    
-    const path = window.location.pathname;
-    canonical.setAttribute('href', `https://atvs.com.np${path === '/' ? '' : path}`);
 
   }, [activePage, selectedTour]);
 
   const handleNavigate = (page: string, tour?: Tour) => {
-    setActivePage(page);
-    
-    // Update URL without reloading page
-    const path = page === 'home' ? '/' : `/${page}`;
-    const finalPath = (page === 'tour-detail' && tour) ? `/tours/${tour.id}` : path;
-    window.history.pushState({}, '', finalPath);
+    try {
+      setActivePage(page);
+      
+      const path = page === 'home' ? '/' : `/${page}`;
+      const finalPath = (page === 'tour-detail' && tour) ? `/tours/${tour.id}` : path;
+      safeUpdateHistory(finalPath, 'push');
 
-    if (page !== 'tour-detail') {
-      setSelectedTour(null);
+      if (page !== 'tour-detail') {
+        setSelectedTour(null);
+      }
+      if (page === 'home' || page === 'listing') {
+        setSelectedVehicle(null);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (err) {
+      console.error("Manual navigation error:", err);
     }
-    if (page === 'home' || page === 'listing') {
-      setSelectedVehicle(null);
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleSelectVehicle = (vehicle: Vehicle) => {

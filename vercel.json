@@ -1,31 +1,7 @@
 {
   "version": 2,
-  "cleanUrls": false,
+  "cleanUrls": true,
   "trailingSlash": false,
-  "headers": [
-    {
-      "source": "/sitemap.xml",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "application/xml; charset=utf-8"
-        },
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=0, must-revalidate"
-        }
-      ]
-    },
-    {
-      "source": "/robots.txt",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "text/plain; charset=utf-8"
-        }
-      ]
-    }
-  ],
   "rewrites": [
     {
       "source": "/sitemap.xml",
@@ -40,7 +16,7 @@
       "destination": "/googlek6uLAmRoL5unJyBxPtgxoGY-_gJWw1mLYtgSpKLE_WA.html"
     },
     {
-      "source": "/((?!sitemap\\.xml|robots\\.txt|googlek6uLAmRoL5unJyBxPtgxoGY-_gJWw1mLYtgSpKLE_WA\\.html|static/|.*\\.[a-zA-Z0-9]+$).*)",
+      "source": "/((?!api/|static/|.*\\.[a-zA-Z0-9]+$).*)",
       "destination": "/index.html"
     }
   ]

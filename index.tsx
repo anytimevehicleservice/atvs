@@ -1,3 +1,18 @@
+
+/**
+ * CRITICAL: Initialize mock process object immediately to prevent ReferenceErrors 
+ * in dependencies that expect a Node-like environment.
+ */
+if (typeof window !== 'undefined' && !(window as any).process) {
+  (window as any).process = { 
+    env: {
+      NODE_ENV: 'production'
+    },
+    nextTick: (fn: Function) => setTimeout(fn, 0),
+    browser: true
+  };
+}
+
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';

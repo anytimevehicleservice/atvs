@@ -1,4 +1,3 @@
-
 import { GoogleGenAI, Type } from "@google/genai";
 import { MOCK_VEHICLES, MOCK_TOURS } from "../constants";
 
@@ -69,8 +68,8 @@ const responseSchema = {
 };
 
 export const getGeminiRecommendation = async (userMessage: string) => {
-  // Fix: Create a new GoogleGenAI instance right before making an API call to ensure use of up-to-date API key
   const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+  
   try {
     const result = await ai.models.generateContent({
       model: "gemini-3-flash-preview",
@@ -83,13 +82,33 @@ export const getGeminiRecommendation = async (userMessage: string) => {
       }
     });
 
-    // Fix: result.text is a property, not a method; use trim for safety
-    if (result.text) {
-      return JSON.parse(result.text.trim());
+    // Property .text is the standard way to extract content from the response object
+    const text = result.text;
+
+    if (text) {
+      try {
+        return JSON.parse(text.trim());
+      } catch (parseError) {
+        console.error("JSON parsing error from Gemini:", text);
+        return { 
+          answer: "I have some ideas for you, but I'm having trouble formatting them. Please let me know more about your travel plans!", 
+          recommendedVehicleIds: [], 
+          recommendedTourIds: [] 
+        };
+      }
     }
-    return { answer: "I'm having trouble connecting right now.", recommendedVehicleIds: [], recommendedTourIds: [] };
+    
+    return { 
+      answer: "I'm sorry, I couldn't generate a recommendation right now. Please feel free to browse our fleet and tours manually.", 
+      recommendedVehicleIds: [], 
+      recommendedTourIds: [] 
+    };
   } catch (error) {
     console.error("Gemini API Error:", error);
-    throw error;
+    return { 
+      answer: "I'm having a bit of trouble connecting to my travel database. Please try again in a moment.", 
+      recommendedVehicleIds: [], 
+      recommendedTourIds: [] 
+    };
   }
 };
