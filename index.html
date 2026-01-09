@@ -7,7 +7,7 @@
     
     <!-- SEO Essentials -->
     <link rel="canonical" href="https://atvs.com.np/" />
-    <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="/public/sitemap.xml" />
     <meta name="robots" content="index, follow" />
     <meta name="description" content="AnyTimeVehicleService (ATVS) offers premium vehicle rentals and luxury tours and travels across Nepal. Rent cars, vans, hiaces, jeeps, coasters, and sutlej buses in Kathmandu for your next adventure." />
     <meta name="keywords" content="vehicle rental nepal, tours and travels nepal, car hire kathmandu, hiace rental nepal, jeep rental nepal, bus rental kathmandu, coaster rental nepal, sutlej bus hire, travels and tours nepal, luxury car rental nepal, tourist vehicle service" />
@@ -27,82 +27,14 @@
     <link rel="apple-touch-icon" sizes="180x180" href="https://res.cloudinary.com/dolg49ujj/image/upload/w_180,h_180,c_pad,f_auto,q_auto/v1766659933/atvs_log_stp7ih.png" />
     <meta name="theme-color" content="#1c1917" />
 
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://atvs.com.np/" />
-    <meta property="og:title" content="AnyTimeVehicleService | Premium Vehicle Rental & Tours and Travels in Nepal" />
-    <meta property="og:description" content="Explore Nepal in style with ATVS. Luxury cars, vans, hiaces, jeeps, and buses for high-quality tours and travels. Professional chauffeurs and curated travel packages." />
-    <meta property="og:image" content="https://res.cloudinary.com/dolg49ujj/image/upload/v1766657684/bus_bssobv.jpg" />
-    <meta property="og:site_name" content="AnyTimeVehicleService" />
-
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://atvs.com.np/" />
-    <meta property="twitter:title" content="AnyTimeVehicleService | Premium Vehicle Rental & Tours and Travels in Nepal" />
-    <meta property="twitter:description" content="Explore Nepal in style with ATVS. Leading vehicle rental service for cars, vans, jeeps, and buses in Kathmandu." />
-    <meta property="twitter:image" content="https://res.cloudinary.com/dolg49ujj/image/upload/v1766657684/bus_bssobv.jpg" />
-
-    <!-- Structured Data (JSON-LD) -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "CarRental",
-      "name": "AnyTimeVehicleService (ATVS)",
-      "image": "https://res.cloudinary.com/dolg49ujj/image/upload/v1766659933/atvs_log_stp7ih.png",
-      "@id": "https://atvs.com.np",
-      "url": "https://atvs.com.np",
-      "telephone": "+9779851026024",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Ranibari Samakhushi",
-        "addressLocality": "Kathmandu",
-        "postalCode": "44600",
-        "addressCountry": "NP"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 27.7345,
-        "longitude": 85.3188
-      },
-      "openingHoursSpecification": {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-          "Saturday",
-          "Sunday"
-        ],
-        "opens": "00:00",
-        "closes": "23:59"
-      },
-      "sameAs": [
-        "https://atvs.com.np/listing",
-        "https://atvs.com.np/tours"
-      ],
-      "priceRange": "$$"
-    }
-    </script>
-
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
     
     <style>
-      body {
-        font-family: 'Lato', sans-serif;
-      }
-      h1, h2, h3, h4, h5, h6, .font-serif {
-        font-family: 'Playfair Display', serif;
-      }
-      .scrollbar-hide::-webkit-scrollbar {
-          display: none;
-      }
-      .scrollbar-hide {
-          -ms-overflow-style: none;
-          scrollbar-width: none;
-      }
+      body { font-family: 'Lato', sans-serif; }
+      h1, h2, h3, h4, h5, h6, .font-serif { font-family: 'Playfair Display', serif; }
+      .scrollbar-hide::-webkit-scrollbar { display: none; }
+      .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
 
       @keyframes shimmer {
         0% { background-position: -200% 0; }
@@ -117,43 +49,22 @@
       }
 
       @keyframes fadeInUp {
-        from {
-          opacity: 0;
-          transform: translateY(30px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
       }
-      .animate-fade-in-up {
-        animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      }
-
-      @keyframes fadeIn {
-        from { opacity: 0; }
-        to { opacity: 1; }
-      }
-      .animate-fade-in {
-        animation: fadeIn 1s ease-out forwards;
-      }
+      .animate-fade-in-up { animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+      
+      @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+      .animate-fade-in { animation: fadeIn 1s ease-out forwards; }
 
       @keyframes scaleIn {
         from { opacity: 0; transform: scale(0.95); }
         to { opacity: 1; transform: scale(1); }
       }
-      .animate-scale-in {
-        animation: scaleIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      }
+      .animate-scale-in { animation: scaleIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 
-      .animation-delay-100 { animation-delay: 100ms; }
       .animation-delay-200 { animation-delay: 200ms; }
-      .animation-delay-300 { animation-delay: 300ms; }
       .animation-delay-400 { animation-delay: 400ms; }
-      .animation-delay-500 { animation-delay: 500ms; }
-      .animation-delay-600 { animation-delay: 600ms; }
-      .animation-delay-800 { animation-delay: 800ms; }
-      .animation-delay-1000 { animation-delay: 1000ms; }
 
       @keyframes marquee {
         0% { transform: translateX(10%); }
@@ -168,24 +79,40 @@
         }
       }
     </style>
-  <script type="importmap">
+    <script>
+      // Polyfill process for browser environment immediately
+      window.process = { 
+        env: { 
+          NODE_ENV: 'production',
+          API_KEY: '' 
+        } 
+      };
+      
+      // Global error listener for debugging
+      window.onerror = function(message, source, lineno, colno, error) {
+        console.error('Global Error Caught:', message, 'at', source, 'line', lineno);
+        return false;
+      };
+    </script>
+    <script type="importmap">
 {
   "imports": {
-    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
-    "react/": "https://esm.sh/react@^19.2.3/",
-    "react": "https://esm.sh/react@^19.2.3",
-    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
-    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2",
-    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
-    "vite": "https://esm.sh/vite@^7.3.0",
-    "@supabase/supabase-js": "https://esm.sh/@supabase/supabase-js@^2.89.0"
+    "react": "https://esm.sh/react@19.0.0",
+    "react/": "https://esm.sh/react@19.0.0/",
+    "react-dom": "https://esm.sh/react-dom@19.0.0",
+    "react-dom/": "https://esm.sh/react-dom@19.0.0/",
+    "react-dom/client": "https://esm.sh/react-dom@19.0.0/client",
+    "lucide-react": "https://esm.sh/lucide-react@0.454.0",
+    "@supabase/supabase-js": "https://esm.sh/@supabase/supabase-js@2.45.4",
+    "@google/genai": "https://esm.sh/@google/genai@1.34.0",
+    "vite": "https://esm.sh/vite@^7.3.1",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2"
   }
 }
 </script>
-</head>
+  </head>
   <body class="bg-stone-50 text-stone-900 antialiased selection:bg-amber-200 selection:text-stone-900">
     <div id="root"></div>
-    <!-- Entry point script -->
-    <script type="module" src="/index.tsx"></script>
+    <script type="module" src="index.tsx"></script>
   </body>
 </html>

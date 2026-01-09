@@ -1,7 +1,7 @@
-
 import React, { useState } from 'react';
 import { ArrowLeft, Loader2, AlertCircle } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
+import Toast from './Toast';
 
 interface RegisterProps {
   onNavigate: (page: string) => void;
@@ -17,6 +17,7 @@ const Register: React.FC<RegisterProps> = ({ onNavigate }) => {
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [showSuccessToast, setShowSuccessToast] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -56,21 +57,33 @@ const Register: React.FC<RegisterProps> = ({ onNavigate }) => {
           ]);
           
         if (profileError) {
-          console.warn('Profile creation failed (table might not exist):', profileError.message);
+          console.warn('Profile creation failed (table might not exist or schema mismatch):', profileError.message);
         }
-      }
 
-      alert('Registration successful! Please check your email for verification.');
-      onNavigate('login');
+        // Show success toast
+        setShowSuccessToast(true);
+        
+        // Brief delay so user can see the success message before transition
+        setTimeout(() => {
+          onNavigate('listing');
+        }, 1500);
+      }
     } catch (err: any) {
       setError(err.message || 'An unexpected error occurred');
-    } finally {
       setLoading(false);
     }
   };
 
   return (
     <div className="min-h-[100svh] flex bg-stone-50">
+      {showSuccessToast && (
+        <Toast 
+          message="Registration Successful" 
+          type="success" 
+          onClose={() => setShowSuccessToast(false)} 
+        />
+      )}
+      
       {/* Left Side - Image (Hidden on Mobile) */}
       <div className="hidden lg:block lg:w-1/2 relative overflow-hidden order-last">
         <img 
@@ -179,7 +192,7 @@ const Register: React.FC<RegisterProps> = ({ onNavigate }) => {
                   onChange={handleChange}
                   required
                   className="w-full bg-white border-b border-stone-300 py-2.5 text-stone-900 focus:outline-none focus:border-stone-900 transition-colors placeholder-stone-300 text-sm" 
-                  placeholder="+977 980-0000000"
+                  placeholder="980-0000000"
                 />
               </div>
               
@@ -200,7 +213,7 @@ const Register: React.FC<RegisterProps> = ({ onNavigate }) => {
               <div className="pt-2">
                 <label className="flex items-start space-x-3 cursor-pointer group">
                     <input type="checkbox" required defaultChecked className="mt-1 h-3.5 w-3.5 text-stone-900 border-stone-300 rounded focus:ring-stone-900" />
-                    <span className="text-[10px] leading-relaxed text-stone-500 group-hover:text-stone-900 transition-colors">I agree to the <button type="button" className="underline font-bold">Terms of Service</button> and <button type="button" className="underline font-bold">Privacy Policy</button></span>
+                    <span className="text-[10px] leading-relaxed text-stone-500 group-hover:text-stone-900 transition-colors">I agree to the <button type="button" className="underline font-bold" onClick={(e) => { e.preventDefault(); onNavigate('terms'); }}>Terms of Service</button> and <button type="button" className="underline font-bold" onClick={(e) => { e.preventDefault(); onNavigate('privacy'); }}>Privacy Policy</button></span>
                 </label>
               </div>
 

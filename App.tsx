@@ -51,15 +51,7 @@ function App() {
         if (tour) {
           setSelectedTour(tour);
           setActivePage('tour-detail');
-        } else {
-          // Invalid tour ID - redirect to home
-          window.history.replaceState({}, '', '/');
-          setActivePage('home');
         }
-      } else {
-        // Completely invalid path - redirect to home and update URL
-        window.history.replaceState({}, '', '/');
-        setActivePage('home');
       }
     };
 

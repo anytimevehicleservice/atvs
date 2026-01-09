@@ -1,3 +1,4 @@
+
 {
   "version": 2,
   "cleanUrls": false,
@@ -36,11 +37,7 @@
       "destination": "/robots.txt"
     },
     {
-      "source": "/googlek6uLAmRoL5unJyBxPtgxoGY-_gJWw1mLYtgSpKLE_WA.html",
-      "destination": "/googlek6uLAmRoL5unJyBxPtgxoGY-_gJWw1mLYtgSpKLE_WA.html"
-    },
-    {
-      "source": "/((?!sitemap\\.xml|robots\\.txt|googlek6uLAmRoL5unJyBxPtgxoGY-_gJWw1mLYtgSpKLE_WA\\.html|static/|.*\\.[a-zA-Z0-9]+$).*)",
+      "source": "/((?!api/|static/|sitemap.xml|robots.txt|.*\\..*).*)",
       "destination": "/index.html"
     }
   ]
