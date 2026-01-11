@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -46,7 +45,7 @@ function App() {
   useEffect(() => {
     const handleLocationChange = () => {
       const path = window.location.pathname.replace(/^\/|\/$/g, '') || 'home';
-      const validPages = ['home', 'listing', 'tours', 'rates', 'services', 'about', 'terms', 'privacy', 'booking-policy', 'concierge', 'login', 'register', 'account'];
+      const validPages = ['home', 'listing', 'tours', 'rates', 'about', 'terms', 'privacy', 'booking-policy', 'concierge', 'login', 'register', 'account'];
       
       if (validPages.includes(path)) {
         setActivePage(path);
@@ -96,7 +95,6 @@ function App() {
       tours: 'Signature Tours | Nepal Travel Packages & Day Trips',
       'tour-detail': selectedTour ? `${selectedTour.title} | ATVS Tours` : 'Tour Details | ATVS',
       rates: 'Rental Rates | Vehicle Hire Costs Nepal 2024',
-      services: 'Tours & Travels | Airport Transfers & Car Hire Kathmandu',
       about: 'About Us | Premier Vehicle Rental & Travel Agency Kathmandu',
       terms: 'Terms of Service | ATVS Nepal',
       privacy: 'Privacy Policy | ATVS Nepal',
@@ -113,7 +111,6 @@ function App() {
       tours: "Discover our signature Nepal tours. Pilgrimage to Manakamana or sunrise views in Nagarkot.",
       'tour-detail': selectedTour?.description || "Detailed itinerary for our curated Nepal travel packages.",
       rates: "Find transparent tourist vehicle rental rates in Nepal.",
-      services: "Comprehensive tours and travels in Nepal. Specializing in pilgrimage and cultural journeys.",
       about: "ATVS is a premier tours and travels and vehicle rental agency in Kathmandu since 2002.",
       terms: "Read our Terms of Service for vehicle hire and tour packages in Nepal.",
       privacy: "Learn how ATVS protects your data.",
@@ -241,12 +238,6 @@ function App() {
         )}
 
         {activePage === 'rates' && <RateList />}
-        {activePage === 'services' && (
-          <>
-            <Services />
-            <BookingProcess onNavigate={handleNavigate} />
-          </>
-        )}
         {activePage === 'about' && (
           <>
             <AboutUs />

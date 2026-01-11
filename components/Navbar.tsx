@@ -26,7 +26,6 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, activePage, scrolled, sessi
     { label: 'Fleet', value: 'listing' },
     { label: 'Tours', value: 'tours' },
     { label: 'Rates', value: 'rates' },
-    { label: 'Services', value: 'services' },
     { label: 'About', value: 'about' },
   ];
 
