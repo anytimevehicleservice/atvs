@@ -31,12 +31,7 @@
     <meta name="ICBM" content="27.7345, 85.3188" />
     
     <!-- Favicons (using local files from public folder) -->
-    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="shortcut icon" href="/favicon.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
-    <meta name="apple-mobile-web-app-title" content="ATVS" />
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
 
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -90,21 +85,6 @@
         }
       }
     </style>
-    <script>
-      // Polyfill process for browser environment immediately
-      window.process = { 
-        env: { 
-          NODE_ENV: 'production',
-          API_KEY: '' 
-        } 
-      };
-      
-      // Global error listener for debugging
-      window.onerror = function(message, source, lineno, colno, error) {
-        console.error('Global Error Caught:', message, 'at', source, 'line', lineno);
-        return false;
-      };
-    </script>
     <script type="importmap">
 {
   "imports": {

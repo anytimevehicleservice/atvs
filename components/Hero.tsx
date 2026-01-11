@@ -21,10 +21,10 @@ const Hero: React.FC<HeroProps> = ({ onSearch }) => {
       </div>
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-32 pb-20">
-        {/* SEO-optimized Tagline: Incorporates 'Kathmandu' and 'Premier' keywords */}
+        {/* SEO-optimized Tagline: Updated as requested */}
         <div className="opacity-0 animate-fade-in-up">
           <h2 className="inline-block py-2 px-6 border border-white/20 rounded-full text-white text-[10px] sm:text-xs font-black tracking-[0.3em] uppercase mb-8 sm:mb-10 backdrop-blur-md bg-white/5">
-            Nepal's #1 Premier Vehicle Rental & Tour Service
+            Nepal's #1 Premier Vehicle Rental
           </h2>
         </div>
         
