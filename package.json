@@ -1,4 +1,3 @@
-
 {
   "name": "atvs-nepal-rental",
   "private": true,
@@ -14,7 +13,9 @@
     "react-dom": "^19.0.0",
     "@google/genai": "^1.31.0",
     "lucide-react": "^0.454.0",
-    "@supabase/supabase-js": "^2.45.4"
+    "@supabase/supabase-js": "^2.45.4",
+    "tailwindcss": "^4.0.0",
+    "@tailwindcss/vite": "^4.0.0"
   },
   "devDependencies": {
     "@types/react": "^19.0.0",

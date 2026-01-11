@@ -88,7 +88,7 @@ const CustomerSupport: React.FC = () => {
                   <Phone className="h-6 w-6 text-amber-700 group-hover:scale-110 transition-transform" />
                 </div>
                 <div className="ml-6">
-                  <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-stone-400 mb-2">Direct Line</h3>
+                  <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-stone-400 mb-2">Phone</h3>
                   <p className="text-xl font-serif text-stone-900 hover:text-amber-700 cursor-pointer transition-colors">+977 985-1026024</p>
                   <p className="text-xl font-serif text-stone-900 hover:text-amber-700 cursor-pointer transition-colors">+977 984-1157765</p>
                   <p className="text-xl font-serif text-stone-900 hover:text-amber-700 cursor-pointer transition-colors">+977 970-9999099</p>
@@ -101,18 +101,18 @@ const CustomerSupport: React.FC = () => {
                   <Mail className="h-6 w-6 text-amber-700 group-hover:scale-110 transition-transform" />
                 </div>
                 <div className="ml-6">
-                  <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-stone-400 mb-2">Email Inquiries</h3>
+                  <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-stone-400 mb-2">Email</h3>
                   <p className="text-xl font-serif text-stone-900 hover:text-amber-700 cursor-pointer transition-colors break-all">anytimevehicleservice@gmail.com</p>
                 </div>
               </div>
 
-              {/* Office Highlight */}
+              {/* Address Highlight */}
               <div className="flex items-start p-6 bg-white border-l-4 border-stone-300 shadow-sm hover:shadow-md transition-shadow group">
                 <div className="flex-shrink-0 mt-1">
                   <MapPin className="h-6 w-6 text-amber-700 group-hover:scale-110 transition-transform" />
                 </div>
                 <div className="ml-6">
-                  <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-stone-400 mb-2">Corporate Office</h3>
+                  <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-stone-400 mb-2">Address</h3>
                   <p className="text-lg font-serif text-stone-900">Ranibari Samakhushi,</p>
                   <p className="text-lg font-serif text-stone-900">Kathmandu, Nepal</p>
                 </div>

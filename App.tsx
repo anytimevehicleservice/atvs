@@ -37,6 +37,11 @@ function App() {
   const [scrolled, setScrolled] = useState(false);
   const [session, setSession] = useState<Session | null>(null);
 
+  // Global Scroll-to-top Effect: Ensures view resets on every page/tour change
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [activePage, selectedTour?.id]);
+
   // Sync state with URL on initial load and back/forward navigation
   useEffect(() => {
     const handleLocationChange = () => {
@@ -142,6 +147,8 @@ function App() {
   }, [activePage, selectedTour]);
 
   const handleNavigate = (page: string, tour?: Tour) => {
+    // Immediate scroll on navigation clicks
+    window.scrollTo(0, 0);
     setActivePage(page);
     
     // Update URL without reloading page
@@ -155,7 +162,6 @@ function App() {
     if (page === 'home' || page === 'listing') {
       setSelectedVehicle(null);
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleSelectVehicle = (vehicle: Vehicle) => {
