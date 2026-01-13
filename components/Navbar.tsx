@@ -64,6 +64,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, activePage, scrolled, sessi
                 isLightNavbar ? '' : 'invert brightness-200'
               }`}
               style={{ height: '72px' }}
+              fetchPriority="high"
             />
           </div>
 
