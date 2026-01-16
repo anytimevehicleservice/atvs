@@ -1,4 +1,3 @@
-
 import { Vehicle, VehicleCategory, Tour } from './types';
 
 // Cloudinary transformation helper
@@ -15,42 +14,42 @@ export const MOCK_VEHICLES: Vehicle[] = [
     id: 'car',
     model: 'Car',
     category: VehicleCategory.CAR,
-    imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/e_trim/v1766479269/1_jum4f5.png', 600),
+    imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1768558485/1_jum4f5.webp', 600),
     subCategories: ['Sedan', 'Hatchback', 'SUV']
   },
   {
     id: 'van',
     model: 'Van',
     category: VehicleCategory.VAN,
-    imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/e_trim/v1766480171/srm_rrz73y.png', 600),
+    imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1768558977/srm_rrz73y.webp', 600),
     subCategories: ['4 Seater', '7 Seater', '11 Seater']
   },
   {
     id: 'hiace',
     model: 'Hiace',
     category: VehicleCategory.VAN,
-    imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/e_trim/v1766480411/hiace_eemeeq.png', 600),
+    imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1768559391/hiace_eemeeq.webp', 600),
     subCategories: ['Nissan', 'Toyota', 'EV']
   },
   {
     id: 'jeep',
     model: 'Jeep',
     category: VehicleCategory.JEEP,
-    imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/e_trim/v1766480730/jeep_qarppv.png', 600),
+    imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1768558191/jeep_qarppv.webp', 600),
     subCategories: ['Scorpio', 'Toyota', 'Isuzu', 'Ford', 'Nissan']
   },
   {
     id: 'coaster',
     model: 'Coaster',
     category: VehicleCategory.BUS,
-    imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/e_trim/v1766480671/coaster_jrtgv7.png', 600),
+    imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1768559749/coaster_jrtgv7.webp', 600),
     subCategories: ['18 Seater', '20 Seater', '22 Seater']
   },
   {
     id: 'sutlej',
     model: 'Sutlej',
     category: VehicleCategory.BUS,
-    imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/e_trim/v1766481353/sutlej_yguf6l.png', 600),
+    imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1768560098/sutlej_yguf6l.webp', 600),
     subCategories: ['35 Seater']
   }
 ];
