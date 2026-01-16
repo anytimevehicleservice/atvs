@@ -58,7 +58,7 @@ const Navbar: React.FC<NavbarProps> = ({ onNavigate, activePage, scrolled, sessi
             onClick={() => onNavigate('home')}
           >
             <img 
-              src="https://res.cloudinary.com/dolg49ujj/image/upload/v1766659933/atvs_log_stp7ih.png" 
+              src="https://res.cloudinary.com/dolg49ujj/image/upload/v1768555341/atvs_log_stp7ih.webp" 
               alt="ATVS Logo" 
               className={`h-18 w-auto object-contain transition-all duration-500 ${
                 isLightNavbar ? '' : 'invert brightness-200'

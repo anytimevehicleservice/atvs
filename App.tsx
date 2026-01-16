@@ -277,7 +277,7 @@ function App() {
             <div className="mb-6 inline-block">
                 <div className="flex items-center">
                    <img 
-                    src="https://res.cloudinary.com/dolg49ujj/image/upload/v1766659933/atvs_log_stp7ih.png" 
+                    src="https://res.cloudinary.com/dolg49ujj/image/upload/v1768555341/atvs_log_stp7ih.webp" 
                     alt="ATVS Logo" 
                     className="h-20 w-auto object-contain invert brightness-200" 
                    />

@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { ArrowLeft, Loader2, AlertCircle } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
@@ -50,7 +49,7 @@ const Login: React.FC<LoginProps> = ({ onNavigate }) => {
         <div className="absolute bottom-0 left-0 p-16 text-white">
           <div className="flex items-center mb-6">
              <img 
-               src="https://res.cloudinary.com/dolg49ujj/image/upload/v1766659933/atvs_log_stp7ih.png" 
+               src="https://res.cloudinary.com/dolg49ujj/image/upload/v1768555341/atvs_log_stp7ih.webp" 
                alt="ATVS Logo" 
                className="h-32 w-auto object-contain invert brightness-200"
              />
@@ -76,7 +75,7 @@ const Login: React.FC<LoginProps> = ({ onNavigate }) => {
           {/* Mobile Logo Branding */}
           <div className="lg:hidden mb-8 flex justify-start">
              <img 
-               src="https://res.cloudinary.com/dolg49ujj/image/upload/v1766659933/atvs_log_stp7ih.png" 
+               src="https://res.cloudinary.com/dolg49ujj/image/upload/v1768555341/atvs_log_stp7ih.webp" 
                alt="ATVS Logo" 
                className="h-16 w-auto object-contain"
              />
