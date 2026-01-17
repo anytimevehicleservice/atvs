@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Features from './components/Features';
@@ -6,25 +6,38 @@ import Services from './components/Services';
 import BookingProcess from './components/BookingProcess';
 import AboutUs from './components/AboutUs';
 import CustomerSupport from './components/CustomerSupport';
-import VehicleList from './components/VehicleList';
-import TourList from './components/TourList';
-import TourDetail from './components/TourDetail';
 import AIAssistant from './components/AIAssistant';
 import Team from './components/Team';
-import TermsOfService from './components/TermsOfService';
-import PrivacyPolicy from './components/PrivacyPolicy';
-import BookingPolicy from './components/BookingPolicy';
-import Concierge from './components/Concierge';
 import Statistics from './components/Statistics';
-import Login from './components/Login';
-import Register from './components/Register';
-import Account from './components/Account';
 import BookingModal from './components/BookingModal';
-import RateList from './components/RateList';
 import { MOCK_VEHICLES, MOCK_TOURS } from './constants';
-import { Vehicle, VehicleCategory, Tour } from './types';
+import { Vehicle, Tour } from './types';
 import { supabase } from './lib/supabaseClient';
 import { Session } from '@supabase/supabase-js';
+import { Loader2 } from 'lucide-react';
+
+// Lazy Loaded Components
+const VehicleList = lazy(() => import('./components/VehicleList'));
+const TourList = lazy(() => import('./components/TourList'));
+const TourDetail = lazy(() => import('./components/TourDetail'));
+const RateList = lazy(() => import('./components/RateList'));
+const TermsOfService = lazy(() => import('./components/TermsOfService'));
+const PrivacyPolicy = lazy(() => import('./components/PrivacyPolicy'));
+const BookingPolicy = lazy(() => import('./components/BookingPolicy'));
+const Concierge = lazy(() => import('./components/Concierge'));
+const Login = lazy(() => import('./components/Login'));
+const Register = lazy(() => import('./components/Register'));
+const Account = lazy(() => import('./components/Account'));
+
+// High-end loading fallback
+const PageLoader = () => (
+  <div className="min-h-screen flex items-center justify-center bg-stone-50">
+    <div className="flex flex-col items-center">
+      <Loader2 className="h-8 w-8 text-amber-700 animate-spin mb-4" />
+      <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-stone-400">Loading Excellence</p>
+    </div>
+  </div>
+);
 
 function App() {
   const [activePage, setActivePage] = useState<string>('home');
@@ -36,12 +49,10 @@ function App() {
   const [scrolled, setScrolled] = useState(false);
   const [session, setSession] = useState<Session | null>(null);
 
-  // Global Scroll-to-top Effect: Ensures view resets on every page/tour change
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [activePage, selectedTour?.id]);
 
-  // Sync state with URL on initial load and back/forward navigation
   useEffect(() => {
     const handleLocationChange = () => {
       const path = window.location.pathname.replace(/^\/|\/$/g, '') || 'home';
@@ -94,7 +105,6 @@ function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // SEO: Dynamic Page Titles, Meta Descriptions, and Canonical Tags
   useEffect(() => {
     const titles: Record<string, string> = {
       home: 'AnyTimeVehicleService | Vehicle Rental & Tours and Travels Nepal',
@@ -128,16 +138,13 @@ function App() {
       account: "Manage your profile and history."
     };
 
-    // Update Page Title
     document.title = titles[activePage] || 'AnyTimeVehicleService | Vehicle Rental Nepal';
 
-    // Update Meta Description
     const metaDescription = document.querySelector('meta[name="description"]');
     if (metaDescription) {
       metaDescription.setAttribute('content', descriptions[activePage] || descriptions['home']);
     }
 
-    // Update Canonical URL
     let canonical = document.querySelector('link[rel="canonical"]');
     if (!canonical) {
       canonical = document.createElement('link');
@@ -151,11 +158,9 @@ function App() {
   }, [activePage, selectedTour]);
 
   const handleNavigate = (page: string, tour?: Tour) => {
-    // Immediate scroll on navigation clicks
     window.scrollTo(0, 0);
     setActivePage(page);
     
-    // Update URL without reloading page
     const path = page === 'home' ? '/' : `/${page}`;
     const finalPath = (page === 'tour-detail' && tour) ? `/tours/${tour.id}` : path;
     window.history.pushState({}, '', finalPath);
@@ -192,71 +197,83 @@ function App() {
     }
   };
 
-  if (activePage === 'login') return <Login onNavigate={handleNavigate} />;
-  if (activePage === 'register') return <Register onNavigate={handleNavigate} />;
+  if (activePage === 'login') return (
+    <Suspense fallback={<PageLoader />}>
+      <Login onNavigate={handleNavigate} />
+    </Suspense>
+  );
+
+  if (activePage === 'register') return (
+    <Suspense fallback={<PageLoader />}>
+      <Register onNavigate={handleNavigate} />
+    </Suspense>
+  );
 
   return (
     <div className="min-h-screen bg-stone-50 font-sans text-stone-900">
       <Navbar onNavigate={handleNavigate} activePage={activePage} scrolled={scrolled} session={session} />
       
       <main>
-        {activePage === 'home' && (
-          <>
-            <Hero onSearch={() => handleNavigate('listing')} />
-            
-            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
-              <div className="text-center mb-16">
-                 <span className="text-amber-700 font-bold tracking-widest text-xs uppercase mb-2 block">Exclusive Collection</span>
-                 <h2 className="text-4xl md:text-5xl font-serif font-medium text-stone-900 mb-6">Featured Fleet</h2>
-                 <div className="w-24 h-0.5 bg-stone-300 mx-auto"></div>
-              </div>
-              <VehicleList vehicles={MOCK_VEHICLES} onSelectVehicle={handleSelectVehicle} viewOnly={true} />
-            </section>
+        <Suspense fallback={<PageLoader />}>
+          {activePage === 'home' && (
+            <>
+              <Hero onSearch={() => handleNavigate('listing')} />
+              
+              <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+                <div className="text-center mb-16">
+                   <span className="text-amber-700 font-bold tracking-widest text-xs uppercase mb-2 block">Exclusive Collection</span>
+                   <h2 className="text-4xl md:text-5xl font-serif font-medium text-stone-900 mb-6">Featured Fleet</h2>
+                   <div className="w-24 h-0.5 bg-stone-300 mx-auto"></div>
+                </div>
+                {/* VehicleList is lazy, but used on Home. Standard build will include it in Home chunk if needed or separate it. */}
+                <VehicleList vehicles={MOCK_VEHICLES} onSelectVehicle={handleSelectVehicle} viewOnly={true} />
+              </section>
 
-            <Features />
-            <Services />
-            <BookingProcess onNavigate={handleNavigate} />
-            <AboutUs />
-            <Team />
-            <CustomerSupport />
-          </>
-        )}
+              <Features />
+              <Services />
+              <BookingProcess onNavigate={handleNavigate} />
+              <AboutUs />
+              <Team />
+              <CustomerSupport />
+            </>
+          )}
 
-        {activePage === 'listing' && (
-          <VehicleList 
-            vehicles={MOCK_VEHICLES} 
-            onSelectVehicle={handleSelectVehicle}
-            recommendedIds={recommendedVehicleIds}
-          />
-        )}
+          {activePage === 'listing' && (
+            <VehicleList 
+              vehicles={MOCK_VEHICLES} 
+              onSelectVehicle={handleSelectVehicle}
+              recommendedIds={recommendedVehicleIds}
+            />
+          )}
 
-        {activePage === 'tours' && (
-          <TourList onSelectTour={handleSelectTour} />
-        )}
+          {activePage === 'tours' && (
+            <TourList onSelectTour={handleSelectTour} />
+          )}
 
-        {activePage === 'tour-detail' && selectedTour && (
-          <TourDetail 
-            tour={selectedTour} 
-            onBack={() => handleNavigate('tours')} 
-            onBook={() => {
-              handleNavigate('concierge');
-            }}
-          />
-        )}
+          {activePage === 'tour-detail' && selectedTour && (
+            <TourDetail 
+              tour={selectedTour} 
+              onBack={() => handleNavigate('tours')} 
+              onBook={() => {
+                handleNavigate('concierge');
+              }}
+            />
+          )}
 
-        {activePage === 'rates' && <RateList />}
-        {activePage === 'about' && (
-          <>
-            <AboutUs />
-            <Team />
-            <CustomerSupport />
-          </>
-        )}
-        {activePage === 'account' && session && <Account session={session} onNavigate={handleNavigate} />}
-        {activePage === 'terms' && <TermsOfService />}
-        {activePage === 'privacy' && <PrivacyPolicy />}
-        {activePage === 'booking-policy' && <BookingPolicy />}
-        {activePage === 'concierge' && <Concierge />}
+          {activePage === 'rates' && <RateList />}
+          {activePage === 'about' && (
+            <>
+              <AboutUs />
+              <Team />
+              <CustomerSupport />
+            </>
+          )}
+          {activePage === 'account' && session && <Account session={session} onNavigate={handleNavigate} />}
+          {activePage === 'terms' && <TermsOfService />}
+          {activePage === 'privacy' && <PrivacyPolicy />}
+          {activePage === 'booking-policy' && <BookingPolicy />}
+          {activePage === 'concierge' && <Concierge />}
+        </Suspense>
       </main>
 
       <Statistics />

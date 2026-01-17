@@ -2,13 +2,11 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 // @ts-ignore
 import tailwindcss from '@tailwindcss/vite';
-import { viteSingleFile } from "vite-plugin-singlefile";
 
 export default defineConfig({
   plugins: [
     react(), 
-    tailwindcss(), 
-    viteSingleFile()
+    tailwindcss()
   ],
   define: {
     'process.env.API_KEY': JSON.stringify(process.env.API_KEY),
@@ -16,4 +14,14 @@ export default defineConfig({
   server: {
     port: 3000,
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'vendor': ['react', 'react-dom'],
+          'icons': ['lucide-react']
+        }
+      }
+    }
+  }
 });
