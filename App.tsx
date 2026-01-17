@@ -1,22 +1,12 @@
 import React, { useState, useEffect, Suspense, lazy } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import Features from './components/Features';
-import Services from './components/Services';
-import BookingProcess from './components/BookingProcess';
-import AboutUs from './components/AboutUs';
-import CustomerSupport from './components/CustomerSupport';
-import AIAssistant from './components/AIAssistant';
-import Team from './components/Team';
-import Statistics from './components/Statistics';
-import BookingModal from './components/BookingModal';
-import { MOCK_VEHICLES, MOCK_TOURS } from './constants';
-import { Vehicle, Tour } from './types';
 import { supabase } from './lib/supabaseClient';
 import { Session } from '@supabase/supabase-js';
 import { Loader2 } from 'lucide-react';
+import { Vehicle, Tour } from './types';
 
-// Lazy Loaded Components
+// Lazy Loaded Components - Route Level
 const VehicleList = lazy(() => import('./components/VehicleList'));
 const TourList = lazy(() => import('./components/TourList'));
 const TourDetail = lazy(() => import('./components/TourDetail'));
@@ -28,6 +18,12 @@ const Concierge = lazy(() => import('./components/Concierge'));
 const Login = lazy(() => import('./components/Login'));
 const Register = lazy(() => import('./components/Register'));
 const Account = lazy(() => import('./components/Account'));
+
+// Lazy Loaded Components - Feature Level
+const HomeBody = lazy(() => import('./components/HomeBody'));
+const AIAssistant = lazy(() => import('./components/AIAssistant'));
+const BookingModal = lazy(() => import('./components/BookingModal'));
+const Statistics = lazy(() => import('./components/Statistics'));
 
 // High-end loading fallback
 const PageLoader = () => (
@@ -42,16 +38,38 @@ const PageLoader = () => (
 function App() {
   const [activePage, setActivePage] = useState<string>('home');
   const [selectedVehicle, setSelectedVehicle] = useState<Vehicle | null>(null);
-  const [selectedTour, setSelectedTour] = useState<Tour | null>(null);
+  const [selectedTourId, setSelectedTourId] = useState<string | null>(null);
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
   const [recommendedVehicleIds, setRecommendedVehicleIds] = useState<string[]>([]);
   const [recommendedTourIds, setRecommendedTourIds] = useState<string[]>([]);
   const [scrolled, setScrolled] = useState(false);
   const [session, setSession] = useState<Session | null>(null);
 
+  // Defer GTM to reduce Unused JS during initial paint
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.googletagmanager.com/gtag/js?id=G-3J3PHXYMSJ';
+      document.head.appendChild(script);
+
+      script.onload = () => {
+        // @ts-ignore
+        window.dataLayer = window.dataLayer || [];
+        // @ts-ignore
+        function gtag(){window.dataLayer.push(arguments);}
+        // @ts-ignore
+        gtag('js', new Date());
+        // @ts-ignore
+        gtag('config', 'G-3J3PHXYMSJ');
+      };
+    }, 3000); // 3 second delay
+    return () => clearTimeout(timer);
+  }, []);
+
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [activePage, selectedTour?.id]);
+  }, [activePage, selectedTourId]);
 
   useEffect(() => {
     const handleLocationChange = () => {
@@ -62,11 +80,8 @@ function App() {
         setActivePage(path);
       } else if (path.startsWith('tours/')) {
         const tourId = path.split('/')[1];
-        const tour = MOCK_TOURS.find(t => t.id === tourId);
-        if (tour) {
-          setSelectedTour(tour);
-          setActivePage('tour-detail');
-        }
+        setSelectedTourId(tourId);
+        setActivePage('tour-detail');
       }
     };
 
@@ -110,7 +125,7 @@ function App() {
       home: 'AnyTimeVehicleService | Vehicle Rental & Tours and Travels Nepal',
       listing: 'Our Fleet | Rent Cars, Vans, Hiaces, Jeeps & Buses in Nepal',
       tours: 'Signature Tours | Nepal Travel Packages & Day Trips',
-      'tour-detail': selectedTour ? `${selectedTour.title} | ATVS Tours` : 'Tour Details | ATVS',
+      'tour-detail': 'Tour Details | ATVS Nepal',
       rates: 'Rental Rates | Vehicle Hire Costs Nepal 2024',
       about: 'About Us | Premier Vehicle Rental & Travel Agency Kathmandu',
       terms: 'Terms of Service | ATVS Nepal',
@@ -122,28 +137,7 @@ function App() {
       account: 'Account Dashboard | ATVS'
     };
 
-    const descriptions: Record<string, string> = {
-      home: "AnyTimeVehicleService (ATVS) offers car hire in Kathmandu and signature tours like Manakamana Darshan and Nagarkot Day Trips.",
-      listing: "Explore our fleet of luxury cars, vans, and buses for vehicle rental in Nepal.",
-      tours: "Discover our signature Nepal tours. Pilgrimage to Manakamana or sunrise views in Nagarkot.",
-      'tour-detail': selectedTour?.description || "Detailed itinerary for our curated Nepal travel packages.",
-      rates: "Find transparent tourist vehicle rental rates in Nepal.",
-      about: "ATVS is a premier tours and travels and vehicle rental agency in Kathmandu since 2002.",
-      terms: "Read our Terms of Service for vehicle hire and tour packages in Nepal.",
-      privacy: "Learn how ATVS protects your data.",
-      'booking-policy': "Understand our booking requirements for renting vehicles in Nepal.",
-      concierge: "Bespoke concierge and travel services in Nepal.",
-      login: "Access your ATVS account.",
-      register: "Create an ATVS account.",
-      account: "Manage your profile and history."
-    };
-
     document.title = titles[activePage] || 'AnyTimeVehicleService | Vehicle Rental Nepal';
-
-    const metaDescription = document.querySelector('meta[name="description"]');
-    if (metaDescription) {
-      metaDescription.setAttribute('content', descriptions[activePage] || descriptions['home']);
-    }
 
     let canonical = document.querySelector('link[rel="canonical"]');
     if (!canonical) {
@@ -154,19 +148,18 @@ function App() {
     
     const path = window.location.pathname;
     canonical.setAttribute('href', `https://atvs.com.np${path === '/' ? '' : path}`);
+  }, [activePage]);
 
-  }, [activePage, selectedTour]);
-
-  const handleNavigate = (page: string, tour?: Tour) => {
+  const handleNavigate = (page: string, tourId?: string) => {
     window.scrollTo(0, 0);
     setActivePage(page);
     
     const path = page === 'home' ? '/' : `/${page}`;
-    const finalPath = (page === 'tour-detail' && tour) ? `/tours/${tour.id}` : path;
+    const finalPath = (page === 'tour-detail' && tourId) ? `/tours/${tourId}` : path;
     window.history.pushState({}, '', finalPath);
 
     if (page !== 'tour-detail') {
-      setSelectedTour(null);
+      setSelectedTourId(null);
     }
     if (page === 'home' || page === 'listing') {
       setSelectedVehicle(null);
@@ -183,8 +176,8 @@ function App() {
   };
 
   const handleSelectTour = (tour: Tour) => {
-    setSelectedTour(tour);
-    handleNavigate('tour-detail', tour);
+    setSelectedTourId(tour.id);
+    handleNavigate('tour-detail', tour.id);
   };
 
   const handleRecommendation = (vIds: string[], tIds: string[]) => {
@@ -214,33 +207,18 @@ function App() {
       <Navbar onNavigate={handleNavigate} activePage={activePage} scrolled={scrolled} session={session} />
       
       <main>
+        {activePage === 'home' && (
+          <>
+            <Hero onSearch={() => handleNavigate('listing')} />
+            <Suspense fallback={null}>
+              <HomeBody onSelectVehicle={handleSelectVehicle} onNavigate={handleNavigate} />
+            </Suspense>
+          </>
+        )}
+
         <Suspense fallback={<PageLoader />}>
-          {activePage === 'home' && (
-            <>
-              <Hero onSearch={() => handleNavigate('listing')} />
-              
-              <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
-                <div className="text-center mb-16">
-                   <span className="text-amber-700 font-bold tracking-widest text-xs uppercase mb-2 block">Exclusive Collection</span>
-                   <h2 className="text-4xl md:text-5xl font-serif font-medium text-stone-900 mb-6">Featured Fleet</h2>
-                   <div className="w-24 h-0.5 bg-stone-300 mx-auto"></div>
-                </div>
-                {/* VehicleList is lazy, but used on Home. Standard build will include it in Home chunk if needed or separate it. */}
-                <VehicleList vehicles={MOCK_VEHICLES} onSelectVehicle={handleSelectVehicle} viewOnly={true} />
-              </section>
-
-              <Features />
-              <Services />
-              <BookingProcess onNavigate={handleNavigate} />
-              <AboutUs />
-              <Team />
-              <CustomerSupport />
-            </>
-          )}
-
           {activePage === 'listing' && (
             <VehicleList 
-              vehicles={MOCK_VEHICLES} 
               onSelectVehicle={handleSelectVehicle}
               recommendedIds={recommendedVehicleIds}
             />
@@ -250,9 +228,9 @@ function App() {
             <TourList onSelectTour={handleSelectTour} />
           )}
 
-          {activePage === 'tour-detail' && selectedTour && (
+          {activePage === 'tour-detail' && selectedTourId && (
             <TourDetail 
-              tour={selectedTour} 
+              tourId={selectedTourId} 
               onBack={() => handleNavigate('tours')} 
               onBook={() => {
                 handleNavigate('concierge');
@@ -261,13 +239,6 @@ function App() {
           )}
 
           {activePage === 'rates' && <RateList />}
-          {activePage === 'about' && (
-            <>
-              <AboutUs />
-              <Team />
-              <CustomerSupport />
-            </>
-          )}
           {activePage === 'account' && session && <Account session={session} onNavigate={handleNavigate} />}
           {activePage === 'terms' && <TermsOfService />}
           {activePage === 'privacy' && <PrivacyPolicy />}
@@ -276,17 +247,24 @@ function App() {
         </Suspense>
       </main>
 
-      <Statistics />
-      <AIAssistant onRecommendation={handleRecommendation} />
+      <Suspense fallback={null}>
+        <Statistics />
+      </Suspense>
 
-      {selectedVehicle && (
-        <BookingModal 
-          vehicle={selectedVehicle} 
-          isOpen={isBookingModalOpen} 
-          onClose={() => { setIsBookingModalOpen(false); setSelectedVehicle(null); }}
-          onSuccess={() => handleNavigate('account')}
-        />
-      )}
+      <Suspense fallback={null}>
+        <AIAssistant onRecommendation={handleRecommendation} />
+      </Suspense>
+
+      <Suspense fallback={null}>
+        {selectedVehicle && (
+          <BookingModal 
+            vehicle={selectedVehicle} 
+            isOpen={isBookingModalOpen} 
+            onClose={() => { setIsBookingModalOpen(false); setSelectedVehicle(null); }}
+            onSuccess={() => handleNavigate('account')}
+          />
+        )}
+      </Suspense>
 
       <footer className="bg-stone-900 text-stone-200 py-16 mt-0">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-12">

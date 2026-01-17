@@ -1,15 +1,16 @@
 import React from 'react';
 import { Vehicle } from '../types';
 import VehicleCard from './VehicleCard';
+import { MOCK_VEHICLES } from '../constants';
 
 interface VehicleListProps {
-  vehicles: Vehicle[];
+  vehicles?: Vehicle[];
   onSelectVehicle: (vehicle: Vehicle) => void;
   recommendedIds?: string[];
   viewOnly?: boolean;
 }
 
-const VehicleList: React.FC<VehicleListProps> = ({ vehicles, onSelectVehicle, recommendedIds = [], viewOnly = false }) => {
+const VehicleList: React.FC<VehicleListProps> = ({ vehicles = MOCK_VEHICLES, onSelectVehicle, recommendedIds = [], viewOnly = false }) => {
   
   // Sort recommended vehicles to the top if any
   const sortedVehicles = [...vehicles].sort((a, b) => {

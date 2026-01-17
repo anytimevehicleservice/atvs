@@ -1,14 +1,24 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { Tour } from '../types';
+import { MOCK_TOURS } from '../constants';
 import { ArrowLeft, CheckCircle, MapPin, Calendar, Star, Info, Mountain, Compass } from 'lucide-react';
 
 interface TourDetailProps {
-  tour: Tour;
+  tourId: string;
   onBack: () => void;
   onBook: () => void;
 }
 
-const TourDetail: React.FC<TourDetailProps> = ({ tour, onBack, onBook }) => {
+const TourDetail: React.FC<TourDetailProps> = ({ tourId, onBack, onBook }) => {
+  const tour = useMemo(() => MOCK_TOURS.find(t => t.id === tourId), [tourId]);
+
+  if (!tour) return (
+    <div className="pt-48 pb-24 text-center">
+      <h2 className="text-2xl font-serif">Tour not found</h2>
+      <button onClick={onBack} className="mt-4 text-amber-700 font-bold uppercase tracking-widest text-xs">Return to Tours</button>
+    </div>
+  );
+
   return (
     <div className="pt-24 pb-24 bg-stone-50 min-h-screen">
       {/* Header Banner */}
