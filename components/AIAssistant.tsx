@@ -8,7 +8,7 @@ interface AIAssistantProps {
 }
 
 const AIAssistant: React.FC<AIAssistantProps> = ({ onRecommendation }) => {
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(true); // Open immediately as it's triggered externally
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       id: 'welcome',
@@ -78,14 +78,15 @@ const AIAssistant: React.FC<AIAssistantProps> = ({ onRecommendation }) => {
 
   return (
     <>
-      <button
-        onClick={() => setIsOpen(true)}
-        className={`fixed bottom-8 right-8 z-50 p-4 shadow-2xl transition-all duration-500 border border-white/10 ${
-          isOpen ? 'scale-0 opacity-0' : 'scale-100 opacity-100 bg-stone-900 text-amber-500 hover:bg-black'
-        }`}
-      >
-        <Sparkles className="h-6 w-6" />
-      </button>
+      {/* Trigger Button Re-styled to match App.tsx when closed */}
+      {!isOpen && (
+        <button
+          onClick={() => setIsOpen(true)}
+          className="fixed bottom-8 right-8 z-50 p-4 shadow-2xl bg-stone-900 text-amber-500 hover:bg-black transition-all duration-300 border border-white/10"
+        >
+          <Sparkles className="h-6 w-6" />
+        </button>
+      )}
 
       <div 
         className={`fixed bottom-8 right-8 z-50 w-full max-w-sm bg-white shadow-2xl flex flex-col transition-all duration-500 origin-bottom-right overflow-hidden border border-stone-200 ${

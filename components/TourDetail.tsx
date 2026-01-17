@@ -1,7 +1,9 @@
+
 import React, { useMemo } from 'react';
 import { Tour } from '../types';
 import { MOCK_TOURS } from '../constants';
-import { ArrowLeft, CheckCircle, MapPin, Calendar, Star, Info, Mountain, Compass } from 'lucide-react';
+// Added CheckCircle to imports
+import { ArrowLeft, MapPin, Calendar, Star, Info, Mountain, Compass, CheckCircle } from 'lucide-react';
 
 interface TourDetailProps {
   tourId: string;
@@ -170,33 +172,15 @@ const TourDetail: React.FC<TourDetailProps> = ({ tourId, onBack, onBook }) => {
                   Direct Concierge: +977 985-1026024
                 </p>
               </div>
-            </div>
 
-            {/* Inclusions Card */}
-            <div className="bg-stone-50 p-10 border border-stone-200">
-               <h3 className="font-serif text-2xl text-stone-900 mb-8">What to Expect</h3>
-               <div className="space-y-10">
-                  <div>
-                     <p className="text-[10px] font-black uppercase tracking-widest text-amber-800 mb-4">Included in Package</p>
-                     <ul className="space-y-3">
-                       {tour.inclusions.map((item, i) => (
-                         <li key={i} className="flex items-start text-sm text-stone-900 font-medium">
-                           <span className="mr-3 text-amber-700">•</span> {item}
-                         </li>
-                       ))}
-                     </ul>
-                  </div>
-                  <div>
-                     <p className="text-[10px] font-black uppercase tracking-widest text-red-800 mb-4">Excluded</p>
-                     <ul className="space-y-3">
-                       {tour.exclusions.map((item, i) => (
-                         <li key={i} className="flex items-start text-sm text-stone-700 font-normal">
-                           <span className="mr-3 text-stone-400">•</span> {item}
-                         </li>
-                       ))}
-                     </ul>
-                  </div>
-               </div>
+              <div className="mt-8">
+                <button 
+                  onClick={onBook}
+                  className="w-full bg-amber-700 text-white py-4 text-xs font-black uppercase tracking-widest shadow-xl hover:bg-amber-800 transition-all"
+                >
+                  Book Experience
+                </button>
+              </div>
             </div>
 
             {/* Travel Note */}

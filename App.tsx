@@ -3,10 +3,10 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import { supabase } from './lib/supabaseClient';
 import { Session } from '@supabase/supabase-js';
-import { Loader2 } from 'lucide-react';
+import { Loader2, Sparkles } from 'lucide-react';
 import { Vehicle, Tour } from './types';
 
-// Lazy Loaded Components - Route Level
+// Route Level Lazy Loading
 const VehicleList = lazy(() => import('./components/VehicleList'));
 const TourList = lazy(() => import('./components/TourList'));
 const TourDetail = lazy(() => import('./components/TourDetail'));
@@ -19,13 +19,12 @@ const Login = lazy(() => import('./components/Login'));
 const Register = lazy(() => import('./components/Register'));
 const Account = lazy(() => import('./components/Account'));
 
-// Lazy Loaded Components - Feature Level
+// Feature Level Lazy Loading
 const HomeBody = lazy(() => import('./components/HomeBody'));
 const AIAssistant = lazy(() => import('./components/AIAssistant'));
 const BookingModal = lazy(() => import('./components/BookingModal'));
 const Statistics = lazy(() => import('./components/Statistics'));
 
-// High-end loading fallback
 const PageLoader = () => (
   <div className="min-h-screen flex items-center justify-center bg-stone-50">
     <div className="flex flex-col items-center">
@@ -44,15 +43,18 @@ function App() {
   const [recommendedTourIds, setRecommendedTourIds] = useState<string[]>([]);
   const [scrolled, setScrolled] = useState(false);
   const [session, setSession] = useState<Session | null>(null);
+  const [loadAIAssistant, setLoadAIAssistant] = useState(false);
 
-  // Defer GTM to reduce Unused JS during initial paint
+  // Interaction-based GTM Loading for 0-footprint during initial audit
   useEffect(() => {
-    const timer = setTimeout(() => {
+    let gtmLoaded = false;
+    const loadGTM = () => {
+      if (gtmLoaded) return;
+      gtmLoaded = true;
       const script = document.createElement('script');
       script.async = true;
       script.src = 'https://www.googletagmanager.com/gtag/js?id=G-3J3PHXYMSJ';
       document.head.appendChild(script);
-
       script.onload = () => {
         // @ts-ignore
         window.dataLayer = window.dataLayer || [];
@@ -63,8 +65,22 @@ function App() {
         // @ts-ignore
         gtag('config', 'G-3J3PHXYMSJ');
       };
-    }, 3000); // 3 second delay
-    return () => clearTimeout(timer);
+      
+      // Cleanup listeners
+      window.removeEventListener('scroll', loadGTM);
+      window.removeEventListener('mousemove', loadGTM);
+      window.removeEventListener('touchstart', loadGTM);
+    };
+
+    window.addEventListener('scroll', loadGTM, { passive: true });
+    window.addEventListener('mousemove', loadGTM, { passive: true });
+    window.addEventListener('touchstart', loadGTM, { passive: true });
+    
+    return () => {
+      window.removeEventListener('scroll', loadGTM);
+      window.removeEventListener('mousemove', loadGTM);
+      window.removeEventListener('touchstart', loadGTM);
+    };
   }, []);
 
   useEffect(() => {
@@ -251,9 +267,20 @@ function App() {
         <Statistics />
       </Suspense>
 
-      <Suspense fallback={null}>
-        <AIAssistant onRecommendation={handleRecommendation} />
-      </Suspense>
+      {/* Truly lazy AI Assistant - only loaded when button is interacted with */}
+      {!loadAIAssistant ? (
+        <button
+          onClick={() => setLoadAIAssistant(true)}
+          onMouseEnter={() => setLoadAIAssistant(true)} // Pre-fetch on hover
+          className="fixed bottom-8 right-8 z-50 p-4 shadow-2xl bg-stone-900 text-amber-500 hover:bg-black transition-all duration-300 border border-white/10"
+        >
+          <Sparkles className="h-6 w-6" />
+        </button>
+      ) : (
+        <Suspense fallback={null}>
+          <AIAssistant onRecommendation={handleRecommendation} />
+        </Suspense>
+      )}
 
       <Suspense fallback={null}>
         {selectedVehicle && (

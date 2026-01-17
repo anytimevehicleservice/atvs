@@ -1,33 +1,17 @@
-
 import { GoogleGenAI, Type } from "@google/genai";
-import { MOCK_VEHICLES, MOCK_TOURS } from "../constants";
+import { getAIContext } from "./aiContext";
 
-// Simplified context for accuracy
-const vehicleContext = MOCK_VEHICLES.map(v => ({
-  id: v.id,
-  name: v.model,
-  category: v.category,
-  options: v.subCategories?.join(", ")
-}));
-
-const tourContext = MOCK_TOURS.map(t => ({
-  id: t.id,
-  title: t.title,
-  duration: t.duration,
-  location: t.location,
-  highlights: t.highlights.join(", "),
-  stops: t.locationDetails.map(ld => ld.name).join(", ")
-}));
-
-const SYSTEM_INSTRUCTION = `
+const buildSystemInstruction = () => {
+  const ctx = getAIContext();
+  return `
 You are 'AnyTimeVehicleService AI', a helpful and luxury vehicle rental concierge for Nepal.
 We offer signature tour packages and high-quality vehicle rentals.
 
 Vehicle Inventory:
-${JSON.stringify(vehicleContext, null, 2)}
+${ctx.vehicles}
 
 Available Tour Packages (Total 24):
-${JSON.stringify(tourContext, null, 2)}
+${ctx.tours}
 
 Rules for Recommendation:
 1. Distinguish between 'Muktinath Jeep Tour' variations: 'muktinath-jeep-tour-4-days' (Express) and 'muktinath-jeep-tour-5-days' (Relaxed with Pokhara).
@@ -46,6 +30,7 @@ Rules for Recommendation:
 14. Use specific details like 'Ghandruk stone houses', '144ft Shiva statue', '108 springs', 'Asur Cave', 'Rani Mahal', or 'Salyantaar' to show expertise.
 15. Always provide the ID of the recommended tour and maintain an elegant, professional tone.
 `;
+};
 
 const responseSchema = {
   type: Type.OBJECT,
@@ -69,21 +54,19 @@ const responseSchema = {
 };
 
 export const getGeminiRecommendation = async (userMessage: string) => {
-  // Fix: Create a new GoogleGenAI instance right before making an API call to ensure use of up-to-date API key
   const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
   try {
     const result = await ai.models.generateContent({
       model: "gemini-3-flash-preview",
       contents: userMessage,
       config: {
-        systemInstruction: SYSTEM_INSTRUCTION,
+        systemInstruction: buildSystemInstruction(),
         responseMimeType: "application/json",
         responseSchema: responseSchema,
         temperature: 0.7,
       }
     });
 
-    // Fix: result.text is a property, not a method; use trim for safety
     if (result.text) {
       return JSON.parse(result.text.trim());
     }

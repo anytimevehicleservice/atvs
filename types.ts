@@ -32,8 +32,6 @@ export interface Tour {
   description: string;
   itinerary: { day: string; activity: string }[];
   locationDetails: TourLocationDetail[];
-  inclusions: string[];
-  exclusions: string[];
   highlights: string[];
   quote?: string;
   note?: string;
