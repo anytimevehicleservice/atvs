@@ -1,7 +1,7 @@
 import React from 'react';
 import { Vehicle } from '../types';
 import VehicleCard from './VehicleCard';
-import { MOCK_VEHICLES } from '../constants';
+import { MOCK_VEHICLES } from '../constants/vehicles';
 
 interface VehicleListProps {
   vehicles?: Vehicle[];
@@ -47,22 +47,6 @@ const VehicleList: React.FC<VehicleListProps> = ({ vehicles = MOCK_VEHICLES, onS
           />
         ))}
       </div>
-      
-      {!viewOnly && (
-        <div className="mt-24 p-12 bg-stone-900 text-white text-center border-t-4 border-amber-600 opacity-0 animate-fade-in-up animation-delay-400">
-            <h2 className="text-3xl font-serif mb-6 uppercase tracking-widest">Premium Service Guaranteed</h2>
-            <p className="text-stone-300 font-light mb-8 max-w-2xl mx-auto text-lg leading-relaxed">
-                Every vehicle in our collection undergoes rigorous multi-point inspections and deep sanitization 
-                before every journey. Our professional chauffeurs are certified for safety and local expertise.
-            </p>
-            <div className="flex flex-wrap justify-center gap-8 text-xs font-bold uppercase tracking-[0.2em] text-amber-500">
-                <span>• Fully Insured</span>
-                <span>• 24/7 Roadside Assistance</span>
-                <span>• GPS Tracked</span>
-                <span>• Climate Controlled</span>
-            </div>
-        </div>
-      )}
     </div>
   );
 };

@@ -1,5 +1,5 @@
 import React from 'react';
-import { MOCK_TOURS } from '../constants';
+import { MOCK_TOURS } from '../constants/tours';
 import TourCard from './TourCard';
 import { Tour } from '../types';
 
@@ -18,7 +18,7 @@ const TourList: React.FC<TourListProps> = ({ onSelectTour }) => {
           </h1>
           <div className="w-24 h-1 bg-amber-700 mx-auto mb-8"></div>
           <p className="text-xl text-stone-800 font-medium max-w-3xl mx-auto leading-relaxed">
-            From spiritual pilgrimages to panoramic mountain vistas, explore our signature one-day travel packages across the valley and beyond.
+            From spiritual pilgrimages to panoramic mountain vistas, explore our signature travel packages across the valley and beyond.
           </p>
         </div>
 
@@ -26,16 +26,6 @@ const TourList: React.FC<TourListProps> = ({ onSelectTour }) => {
           {MOCK_TOURS.map(tour => (
             <TourCard key={tour.id} tour={tour} onSelect={onSelectTour} />
           ))}
-        </div>
-        
-        <div className="mt-20 p-12 bg-stone-900 text-white text-center border-t-4 border-amber-600 animate-fade-in-up animation-delay-400">
-            <h2 className="text-3xl font-serif mb-6">Looking for Customization?</h2>
-            <p className="text-stone-300 font-light mb-8 max-w-2xl mx-auto">
-                We can tailor any of our itineraries to fit your schedule, group size, or specific interests. Whether it's an overnight stay in Nagarkot or a private pooja in Manakamana, we make it happen.
-            </p>
-            <button className="px-8 py-4 bg-amber-600 text-white text-xs font-bold uppercase tracking-widest hover:bg-amber-700 transition-colors">
-                Contact Concierge Team
-            </button>
         </div>
       </div>
     </div>

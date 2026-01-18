@@ -14,7 +14,7 @@ export const MOCK_TOURS: Tour[] = [
     duration: '4 Days',
     location: 'Annapurna Region & Pokhara',
     imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1766654087/ghpo_etaqex.jpg', 1200),
-    description: "Offers a scenic cultural escape to the charming Gurung village of Ghandruk (2,010m) in the Annapurna Conservation Area. This 4-day trip includes immersive Pokhara sightseeing, a jeep ride to Ghandruk, and deep exploration of local traditions, including the historic Gurung Museum. Guests enjoy stunning views of Annapurna I, Dhaulagiri, and Machhapuchhre along with organic Nepali meals and cultural performances.",
+    description: "Offers a scenic cultural escape to the charming Gurung village of Ghandruk (2,010m) in the Annapurna Conservation Area. This 4-day trip includes immersive Pokhara sightseeing, a jeep ride to Ghandruk, and deep exploration of local traditions, including the historic Gurung Museum.",
     highlights: [
       'Panoramic views of Annapurna and Dhaulagiri ranges',
       'Authentic Gurung culture with historic museum visit',
@@ -23,22 +23,16 @@ export const MOCK_TOURS: Tour[] = [
       'Peaceful Himalayan cultural experience near Pokhara'
     ],
     itinerary: [
-      { day: 'Day 1', activity: 'Kathmandu to Pokhara Drive & Sightseeing. Scenic 6-7 hour drive to Pokhara with hotel check-in. Afternoon visit to Davis Fall, Gupteshwor Cave, and evening boating at Phewa Lake. Overnight in Pokhara.' },
-      { day: 'Day 2', activity: 'Pokhara to Ghandruk. 4-hour jeep ride to Ghandruk with short hike. Lodge check-in, lunch, and village exploration including Gurung Museum visit and cultural show. Overnight in Ghandruk.' },
-      { day: 'Day 3', activity: 'Ghandruk to Pokhara. Morning hike followed by return to Pokhara. Visit Mountain Museum and free evening for lakeside exploration. Overnight in Pokhara.' },
+      { day: 'Day 1', activity: 'Kathmandu to Pokhara Drive & Sightseeing. Scenic 6-7 hour drive to Pokhara with hotel check-in. Afternoon visit to Davis Fall, Gupteshwor Cave, and evening boating at Phewa Lake.' },
+      { day: 'Day 2', activity: 'Pokhara to Ghandruk. 4-hour jeep ride to Ghandruk with short hike. Lodge check-in, lunch, and village exploration.' },
+      { day: 'Day 3', activity: 'Ghandruk to Pokhara. Morning hike followed by return to Pokhara. Visit Mountain Museum and free evening for lakeside exploration.' },
       { day: 'Day 4', activity: 'Pokhara to Kathmandu. Breakfast and return drive to Kathmandu, concluding your Ghandruk tour.' }
     ],
     locationDetails: [
-      { 
-        name: 'Ghandruk Highlights', 
-        description: 'Gurung Museum, traditional stone houses, terrace farms, mountain viewpoints, cultural shows, and local hospitality.' 
-      },
-      { 
-        name: 'Pokhara Highlights', 
-        description: 'Davis Fall, Gupteshwor Cave, Phewa Lake boating, Mountain Museum, and lakeside exploration.' 
-      }
+      { name: 'Ghandruk Highlights', description: 'Gurung Museum, traditional stone houses, terrace farms, mountain viewpoints.' },
+      { name: 'Pokhara Highlights', description: 'Davis Fall, Gupteshwor Cave, Phewa Lake boating, Mountain Museum.' }
     ],
-    note: "The ideal seasons are Autumn (Sept-Nov) for clear views and Spring (March-May) for rhododendron blooms. Flexible package options are available for groups."
+    note: "The ideal seasons are Autumn (Sept-Nov) for clear views and Spring (March-May) for rhododendron blooms."
   },
   {
     id: 'manthali-tour-kathmandu',
@@ -46,26 +40,24 @@ export const MOCK_TOURS: Tour[] = [
     duration: '1 Day / Overnight',
     location: 'Ramechhap, Nepal',
     imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1766654581/manthali_er9uky.jpg', 1200),
-    description: "A scenic 130 km drive from Kathmandu to Manthali, the gateway to Lukla and the Everest region. This route is essential for trekkers seeking reliable flight connections to Lukla, bypassing Kathmandu's weather delays while enjoying the picturesque hills and rivers of Ramechhap.",
+    description: "A scenic 130 km drive from Kathmandu to Manthali, the gateway to Lukla and the Everest region. This route is essential for trekkers seeking reliable flight connections.",
     highlights: [
-      'Scenic drive along the Araniko Highway with mountain vistas',
+      'Scenic drive along the Araniko Highway',
       'Reliable alternative for Lukla flight connections',
       'Visit historic Panauti and the vibrant Ramechhap Bazaar',
-      'Picturesque views of the Sun Koshi River at Dolalghat',
-      'Explore Newari culture and medieval architecture at Bhaktapur'
+      'Picturesque views of the Sun Koshi River',
+      'Explore Newari culture and medieval architecture'
     ],
     itinerary: [
       { day: 'Morning', activity: 'Early morning pickup from Kathmandu. Drive through Bhaktapur and Dhulikhel.' },
       { day: 'Mid-day', activity: 'Scenic stops at Dolalghat and Panauti. Lunch along the Sun Koshi River.' },
-      { day: 'Afternoon', activity: 'Arrival at Manthali. Transfer to Manthali/Ramechhap Airport for flight or overnight stay.' }
+      { day: 'Afternoon', activity: 'Arrival at Manthali. Transfer for flight or overnight stay.' }
     ],
     locationDetails: [
-      { name: 'Manthali Airport', description: 'Strategic departure point for Lukla flights, especially during peak trekking seasons.' },
-      { name: 'Dhulikhel', description: 'Charming hilltop town with panoramic views of Langtang and Everest.' },
-      { name: 'Dolalghat', description: 'Famous riverside spot at the confluence of the Indravati and Sun Koshi rivers.' },
-      { name: 'Ramechhap Bazaar', description: 'Bustling local market offering authentic handicrafts and local street food.' }
+      { name: 'Manthali Airport', description: 'Strategic departure point for Lukla flights.' },
+      { name: 'Dolalghat', description: 'Famous riverside spot at the confluence of the Indravati and Sun Koshi rivers.' }
     ],
-    note: "Vehicle Rates: Sedan (4 Seater) NPR 12,000 | Jeep (9 Seater) NPR 18,000 | Hiace (14 Seater) NPR 22,000 | Coaster (21 Seater) NPR 35,000. Perfect for flight connections!"
+    note: "Perfect for Everest flight connections!"
   },
   {
     id: 'dhulikhel-tour-1n2d',
@@ -73,7 +65,7 @@ export const MOCK_TOURS: Tour[] = [
     duration: '2 Days',
     location: 'Dhulikhel, Nepal',
     imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1766655430/namobuddha_mov7xh.jpg', 1200),
-    description: "Dhulikhel (1550m) is one of Nepal's most picturesque hilltops, offering panoramic views of Everest, Ganesh Himal, and Langtang. Historically a trade route to Tibet, it's rich in Newari architecture and home to sacred sites like Namobuddha.",
+    description: "Dhulikhel (1550m) is one of Nepal's most picturesque hilltops, offering panoramic views of Everest, Ganesh Himal, and Langtang.",
     highlights: [
       'Mesmerizing views of Everest, Ganesh Himal, and Langtang',
       'Stunning Himalayan sunrise and sunset from the viewpoint',
@@ -82,16 +74,13 @@ export const MOCK_TOURS: Tour[] = [
       'Spiritual visit to the sacred Namobuddha Stupa'
     ],
     itinerary: [
-      { day: 'Day 1', activity: 'Drive KTM to Dhulikhel via Bhaktapur Durbar Square and Sanga (Lord Shiva Statue). Overnight at Guest House.' },
+      { day: 'Day 1', activity: 'Drive KTM to Dhulikhel via Bhaktapur Durbar Square and Sanga (Lord Shiva Statue).' },
       { day: 'Day 2', activity: 'Sunrise viewing from Dhulikhel viewpoint. Sightseeing at Namobuddha and return to Kathmandu.' }
     ],
     locationDetails: [
-      { name: 'Bhaktapur Durbar Square', description: 'UNESCO site known for medieval art, wooden windows, and historical palaces.' },
-      { name: 'Sanga (Kailashnath)', description: 'The tallest statue of Lord Shiva in the world, standing at 144 feet.' },
-      { name: 'Namobuddha', description: 'A sacred Buddhist site where Lord Buddha is believed to have fed his flesh to a hungry tigress.' },
-      { name: 'Dhulikhel Viewpoint', description: 'Elevated vantage point with sweeping vistas of the central Himalayas.' }
-    ],
-    note: "Dhulikhel is an easy-grade tour suitable all year round for families and scenic lovers."
+      { name: 'Sanga', description: 'The tallest statue of Lord Shiva in the world, standing at 144 feet.' },
+      { name: 'Namobuddha', description: 'A sacred Buddhist site where Lord Buddha fed his flesh to a hungry tigress.' }
+    ]
   },
   {
     id: 'muktinath-jeep-tour-4-days',
@@ -99,25 +88,24 @@ export const MOCK_TOURS: Tour[] = [
     duration: '4 Days',
     location: 'Mustang, Nepal',
     imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1766503744/muktinath_e9txvl.jpg', 1200),
-    description: "Are you looking a Jeep rental service in kathmandu for Muktinath Jeep Tour? Muktinath temple, at an elevation of 3,800 m is a sacred Hindu and Buddhist pilgrimage site in the Mustang district. 3 nights 4 days Muktinath tour is a perfect short family vacation trip close to nature and culture.",
+    description: "Muktinath temple, at an elevation of 3,800 m is a sacred Hindu and Buddhist pilgrimage site in the Mustang district.",
     highlights: [
-      'Sacred Muktinath temple at an altitude of 3,800 m',
+      'Sacred Muktinath temple at 3,800 m',
       'Lord Vishnu temple, 108 water springs, perennial burning flame',
-      'Beautiful mountainous landscapes and a peaceful ambiance',
+      'Beautiful mountainous landscapes',
       'Kaligandaki River and holy Shaligram fossils',
-      'Splendid views of snowy peaks such as Annapurna, Dhaulagiri, Nilgiri, etc.'
+      'Splendid views of Snowy peaks'
     ],
     itinerary: [
       { day: 'Day 1', activity: 'Drive from Kathmandu to Tatopani (1190 m) - 12 to 13 hours.' },
-      { day: 'Day 2', activity: 'Drive from Tatopani to Muktinath (3800 m) - 4 hours. Visit temple, Jwala Mai, and 108 springs.' },
+      { day: 'Day 2', activity: 'Drive to Muktinath (3800 m) - 4 hours. Visit temple, Jwala Mai, and 108 springs.' },
       { day: 'Day 3', activity: 'Drive from Muktinath to Tatopani (1190 m) - 4 hours.' },
       { day: 'Day 4', activity: 'Return to Kathmandu (1400 m) - 12 to 13 hours.' }
     ],
     locationDetails: [
       { name: 'Muktinath Temple', description: 'Sacred pilgrimage site nestled amidst the Annapurna range.' },
-      { name: 'Tatopani', description: 'Famous for its natural hot springs, a perfect place to relax after a long drive.' }
-    ],
-    note: "We recommend 4WD Mahindra Scorpio, Toyota Landcruiser, Toyota Hilux for comfortable Muktinath jeep tour."
+      { name: 'Tatopani', description: 'Famous for its natural hot springs.' }
+    ]
   },
   {
     id: 'sukute-beach-tour',
@@ -125,20 +113,19 @@ export const MOCK_TOURS: Tour[] = [
     duration: '1-2 Days',
     location: 'Sindhupalchok, Nepal',
     imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1766503438/Sukute-Beach_xuwf4g.jpg', 1200),
-    description: "Sukute beach is located in the Sindhupalchok district. The distance is 68 km, taking 1.5 to 2 hours. Enjoy rafting, hikes, or simply relaxing by the Tama Koshi River.",
+    description: "Enjoy rafting, hikes, or simply relaxing by the Tama Koshi River at Sukute Beach.",
     highlights: [
       'Tama Koshi River serene beauty',
       'Exciting activities like rafting and hikes',
       'Nearest beach destination from Kathmandu',
-      'Hassle-free drop and pickup services'
+      'Hassle-free transport'
     ],
     itinerary: [
       { day: 'Morning', activity: 'Pickup from Kathmandu and drive to Sukute Beach.' },
       { day: 'Daytime', activity: 'Enjoy rafting, swimming, or trekking along the riverbank.' },
-      { day: 'Evening', activity: 'Pickup for return to Kathmandu or overnight stay (resort separate).' }
+      { day: 'Evening', activity: 'Return to Kathmandu or overnight stay.' }
     ],
-    locationDetails: [{ name: 'Sukute Beach', description: 'Popular beach destination near Kathmandu for weekend fun.' }],
-    note: "We only provide transportation services in Nepal. Resort/Hotel booking is separate."
+    locationDetails: [{ name: 'Sukute Beach', description: 'Popular beach destination near Kathmandu for weekend fun.' }]
   },
   {
     id: 'bhaktapur-nagarkot-6hr',
@@ -146,7 +133,7 @@ export const MOCK_TOURS: Tour[] = [
     duration: '6 Hours',
     location: 'Bhaktapur & Nagarkot',
     imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1766502393/bhna_yyxomg.jpg', 1200),
-    description: "Explore the cultural heritage of Bhaktapur and the breathtaking Himalayan views of Nagarkot in this compact 6-hour tour.",
+    description: "Explore the cultural heritage of Bhaktapur and the breathtaking Himalayan views of Nagarkot.",
     highlights: [
       'Nyatapola Temple & 55-Window Palace',
       'Bhaktapur cultural heritage exploration',
@@ -154,13 +141,10 @@ export const MOCK_TOURS: Tour[] = [
       'Dattatreya Square attractions'
     ],
     itinerary: [
-      { day: 'Stop 1', activity: 'Visit Bhaktapur Durbar Square, Nyatapola Temple, and 55-Window Palace.' },
+      { day: 'Stop 1', activity: 'Visit Bhaktapur Durbar Square and Nyatapola Temple.' },
       { day: 'Stop 2', activity: 'Drive to Nagarkot for panoramic mountain vistas.' }
     ],
-    locationDetails: [
-      { name: 'Bhaktapur', description: 'Famous for its preservation of medieval art and architecture.' },
-      { name: 'Nagarkot', description: 'Hilltop perch offering views of the central Himalayas.' }
-    ]
+    locationDetails: [{ name: 'Bhaktapur', description: 'Famous for its preservation of medieval art and architecture.' }]
   },
   {
     id: 'shivapuri-hike-drop-pickup',
@@ -168,19 +152,19 @@ export const MOCK_TOURS: Tour[] = [
     duration: 'Day Tour',
     location: 'Shivapuri National Park',
     imageUrl: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=80',
-    description: "Shivpuri (32 km from KTM) offers amazing trekking. Best time: March-May and Sept-Dec. Hike lasts 6-7 hours through lush forests.",
+    description: "Hike through lush forests in the Shivapuri National Park, reaching the sacred Bagdwar.",
     highlights: [
       'Lush green forests and sacred Bagdwar',
-      'Stunning mountain range and night views of valley',
+      'Stunning mountain range views',
       'Spiritual Haven starting from Budhanilkantha',
       'Highest point Shivapuri Peak'
     ],
     itinerary: [
-      { day: 'Morning', activity: 'Pickup from Kathmandu and drive to Budhanilkantha (1 hr 40 min).' },
+      { day: 'Morning', activity: 'Pickup from Kathmandu and drive to Budhanilkantha.' },
       { day: 'Daytime', activity: 'Start 6-7 hour hike. Enjoy lunch in nature.' },
       { day: 'Evening', activity: 'Return to base for pickup and transfer back to hotel.' }
     ],
-    locationDetails: [{ name: 'Budhanilkantha', description: 'Sacred site of the sleeping Vishnu, the start point of the hike.' }]
+    locationDetails: [{ name: 'Shivapuri Peak', description: 'The highest point offering views of the Kathmandu valley.' }]
   },
   {
     id: 'dakshinkali-pharping-kirtipur-4hr',
@@ -188,21 +172,19 @@ export const MOCK_TOURS: Tour[] = [
     duration: '4 Hours',
     location: 'South Kathmandu',
     imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1766502394/daphki_gpq66g.jpg', 1200),
-    description: "Immerse yourself in serenity and historical charm. See Dakshinkali, Pharping, and Kirtipur in just 4 hours.",
+    description: "Immerse yourself in serenity and historical charm at Dakshinkali and Pharping.",
     highlights: [
       'Scenic and short drive to Dakshinkali',
       'Sacred temple in a serene wooded landscape',
       'Breathtaking hillside views in Pharping',
-      'Historical charm and Newari heritage of Kirtipur'
+      'Historical charm of Kirtipur'
     ],
     itinerary: [
-      { day: 'Stop 1', activity: 'Visit Dakshinkali Temple (21 km from Kathmandu).' },
+      { day: 'Stop 1', activity: 'Visit Dakshinkali Temple.' },
       { day: 'Stop 2', activity: 'Explore Pharping Asur Cave and monasteries.' },
-      { day: 'Stop 3', activity: 'Visit Kirtipur ancient temples and hilltop views.' }
+      { day: 'Stop 3', activity: 'Visit Kirtipur ancient temples.' }
     ],
-    locationDetails: [
-      { name: 'Kirtipur', description: 'Strategic hilltop location with panoramic valley views.' }
-    ]
+    locationDetails: [{ name: 'Pharping', description: 'Famous for the Asur Cave and its spiritual significance.' }]
   },
   {
     id: 'patan-doleshwor-4hr',
@@ -210,18 +192,18 @@ export const MOCK_TOURS: Tour[] = [
     duration: '4 Hours',
     location: 'Patan & Bhaktapur',
     imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1766655768/doleshwor_cxhpin.jpg', 1200),
-    description: "Discover the wonders of Patan's regal palaces and find spiritual solace at the revered Doleshwor Mahadeva Temple (Lord Shiva's head).",
+    description: "Discover Patan's regal palaces and find spiritual solace at the revered Doleshwor Mahadeva Temple.",
     highlights: [
-      'Patan Durbar Square regal palaces and temples',
+      'Patan Durbar Square regal palaces',
       'Krishna Temple stone carvings',
       'Doleshwor Mahadev (Head of Kedarnath)',
-      'Spiritual tranquility in a calm environment'
+      'Spiritual tranquility'
     ],
     itinerary: [
-      { day: 'Stop 1', activity: 'Patan Sightseeing (8.1 km from KTM). Explore Durbar Sq and Golden Temple.' },
-      { day: 'Stop 2', activity: 'Drive to Doleshwor Mahadev Temple (15 km from KTM) for worship.' }
+      { day: 'Stop 1', activity: 'Patan Sightseeing. Explore Durbar Sq and Golden Temple.' },
+      { day: 'Stop 2', activity: 'Drive to Doleshwor Mahadev Temple for worship.' }
     ],
-    locationDetails: [{ name: 'Doleshwor', description: 'Important holy temple in Suryabinayak.' }]
+    locationDetails: [{ name: 'Patan Durbar Square', description: 'UNESCO site known for Newari architecture.' }]
   },
   {
     id: 'halesi-mahadev-khotang-3d',
@@ -229,19 +211,19 @@ export const MOCK_TOURS: Tour[] = [
     duration: '3 Days',
     location: 'Eastern Nepal',
     imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1766504243/halesi_k6ev4f.jpg', 1200),
-    description: "Haleshi Mahadev in Khotang is a profound spiritual trip. Captivating caves, stunning vistas, and sacred temples await in Eastern Nepal.",
+    description: "Haleshi Mahadev in Khotang is a profound spiritual trip featuring captivating caves.",
     highlights: [
       'Mystical Halesi-Maratika Cave',
       'Eastern Nepal stunning hill vistas',
       'Spiritual immersion in Khotang region',
-      '8 to 9-hour scenic drive (220 km)'
+      'Scenic drive journey'
     ],
     itinerary: [
-      { day: 'Day 1', activity: 'Drive Kathmandu to Halesi Khotang (approx. 220 km). Stay near temple.' },
-      { day: 'Day 2', activity: 'Explore Halesi Mahadev Temple and sacred cave. Feel the resonance of history.' },
+      { day: 'Day 1', activity: 'Drive Kathmandu to Halesi Khotang.' },
+      { day: 'Day 2', activity: 'Explore Halesi Mahadev Temple and sacred cave.' },
       { day: 'Day 3', activity: 'Return to Kathmandu reflecting on spiritual wonders.' }
     ],
-    locationDetails: [{ name: 'Halesi-Maratika Cave', description: 'Mystical cave for spiritual and meditative retreats.' }]
+    locationDetails: [{ name: 'Halesi Cave', description: 'A mystical cave believed to be associated with Lord Shiva.' }]
   },
   {
     id: 'ktm-nagarkot-pokhara-5d',
@@ -249,18 +231,18 @@ export const MOCK_TOURS: Tour[] = [
     duration: '5 Days',
     location: 'Central Nepal',
     imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1766502394/kanapo_xqhnuw.jpg', 1200),
-    description: "The Golden Triangle of Nepal. Experience culture, nature, and hill stations in Kathmandu, Nagarkot, and Pokhara.",
+    description: "The Golden Triangle of Nepal. Experience culture in Kathmandu and mountain views in Pokhara.",
     highlights: [
       'UNESCO Heritage sites of Kathmandu',
-      'Nagarkot mesmerising Himalayan sunrise',
+      'Nagarkot Himalayan sunrise',
       'Scenic drive to Pokhara (Phewa Lake)',
       'Sarangkot breathtaking sunrise viewpoint'
     ],
     itinerary: [
-      { day: 'Day 1', activity: 'Kathmandu Sightseeing (Durbar Sq, Pashupati, Boudha) and drive to Nagarkot.' },
-      { day: 'Day 2', activity: 'Nagarkot Sunrise. Explore beautiful spots of Nagarkot hill.' },
-      { day: 'Day 3', activity: 'Drive Nagarkot to Pokhara (225 km, 6-7 hours). Evening at Phewa Lake.' },
-      { day: 'Day 4', activity: 'Pokhara Sightseeing. Sarangkot viewpoint for mountain sunrise. Return to KTM.' },
+      { day: 'Day 1', activity: 'Kathmandu Sightseeing and drive to Nagarkot.' },
+      { day: 'Day 2', activity: 'Nagarkot Sunrise exploration.' },
+      { day: 'Day 3', activity: 'Drive Nagarkot to Pokhara. Evening at Phewa Lake.' },
+      { day: 'Day 4', activity: 'Pokhara Sightseeing and Sarangkot viewpoint.' },
       { day: 'Day 5', activity: 'Final Departure via International Airport.' }
     ],
     locationDetails: [{ name: 'Sarangkot', description: 'Vantage point for views of Annapurna and Machhapuchhre.' }]
@@ -271,7 +253,7 @@ export const MOCK_TOURS: Tour[] = [
     duration: '2 Days',
     location: 'Dhading, Nepal',
     imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1766655643/narshim_xkcybz.jpg', 1200),
-    description: "Visit the peaceful Hindu temple dedicated to God Narsima in Salyantaar Dhading, between the Netrawati and Budi Gandaki rivers.",
+    description: "Visit the peaceful Hindu temple dedicated to God Narsima in Salyantaar Dhading.",
     highlights: [
       'Sacred Narsima Dham temple',
       'Beautiful art and design of the temple',
@@ -279,10 +261,10 @@ export const MOCK_TOURS: Tour[] = [
       'Peaceful river confluence setting'
     ],
     itinerary: [
-      { day: 'Day 1', activity: 'KTM to Salyantaar (140 km, 6 hours). Visit the God Narsima temple. Stay overnight.' },
+      { day: 'Day 1', activity: 'KTM to Salyantaar. Visit the God Narsima temple.' },
       { day: 'Day 2', activity: 'Worship and return to Kathmandu.' }
     ],
-    locationDetails: [{ name: 'Salyantaar', description: 'A calm place between two pretty rivers, Netrawati and Budi Gandaki.' }]
+    locationDetails: [{ name: 'Salyantaar', description: 'A calm plateau between the Netrawati and Budi Gandaki rivers.' }]
   },
   {
     id: 'kalinchok-tour-3d',
@@ -290,19 +272,19 @@ export const MOCK_TOURS: Tour[] = [
     duration: '3 Days',
     location: 'Dolakha, Nepal',
     imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1766504099/kalinchowk_upxadz.jpg', 1200),
-    description: "Discover Kalinchok gem. Marvel at Gauri Shankar from its vantage point. Best visited in winter for snow delight.",
+    description: "Discover the snow-covered peak of Kalinchok and marvel at Gauri Shankar.",
     highlights: [
-      'Magic of snow-covered Kalinchok (Dec-Feb)',
+      'Magic of snow-covered Kalinchok',
       'Views of Gauri Shankar and Langtang ranges',
-      'Summit temple of Goddess Kali (Sumeru Parvat)',
-      'Driving through beautiful green countryside'
+      'Summit temple of Goddess Kali',
+      'Scenic countryside drive'
     ],
     itinerary: [
-      { day: 'Day 1', activity: 'KTM to Kalinchok (150 km) with photo and meal breaks.' },
-      { day: 'Day 2', activity: 'Kalinchok exploration, fun in the snow, and temple visit.' },
-      { day: 'Day 3', activity: 'Return to Kathmandu with unforgettable moments.' }
+      { day: 'Day 1', activity: 'KTM to Kalinchok (150 km).' },
+      { day: 'Day 2', activity: 'Kalinchok exploration and temple visit.' },
+      { day: 'Day 3', activity: 'Return to Kathmandu.' }
     ],
-    locationDetails: [{ name: 'Sumeru Parvat', description: 'Summit where Goddess Kali is believed to have engaged in meditation.' }]
+    locationDetails: [{ name: 'Kalinchok Bhagwati', description: 'The summit temple offering 360-degree mountain views.' }]
   },
   {
     id: 'ktm-chitwan-tour-7d',
@@ -310,21 +292,21 @@ export const MOCK_TOURS: Tour[] = [
     duration: '7 Days',
     location: 'Heritage & Jungle',
     imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1766504165/chitwan_vjv7rk.jpg', 1200),
-    description: "Combine cultural heritage of Kathmandu valley with the wildlife and nature of Chitwan National Park.",
+    description: "Combine the cultural heritage of Kathmandu with the wildlife of Chitwan National Park.",
     highlights: [
       'Ancient Kingdoms of KTM, Bhaktapur, Patan',
       'Jungle safari in Chitwan National Park',
       'See one-horned rhinos & Bengal tigers',
-      'Rafting and canoe trip on Rapti river'
+      'Canoe trip on Rapti river'
     ],
     itinerary: [
-      { day: 'Day 1-3', activity: 'Arrival and exploration of Kathmandu, Bhaktapur and Patan heritage sites.' },
-      { day: 'Day 4', activity: 'Drive to Chitwan. Explore Sauraha and jungle beauty.' },
-      { day: 'Day 5', activity: 'Full day forest tour: Canoeing, Elephant bathing, and Safari.' },
-      { day: 'Day 6', activity: 'Elephant breeding center visit and return to Kathmandu.' },
+      { day: 'Day 1-3', activity: 'Kathmandu, Bhaktapur and Patan heritage sites.' },
+      { day: 'Day 4', activity: 'Drive to Chitwan.' },
+      { day: 'Day 5', activity: 'Jungle Safari and Tharu Cultural show.' },
+      { day: 'Day 6', activity: 'Return journey to Kathmandu.' },
       { day: 'Day 7', activity: 'Final shopping and departure.' }
     ],
-    locationDetails: [{ name: 'Chitwan National Park', description: 'Nepal first national park, home to the one-horned rhinoceros.' }]
+    locationDetails: [{ name: 'Chitwan', description: 'Home to rare wildlife and lush jungle.' }]
   },
   {
     id: 'grand-nepal-tour-11d',
@@ -332,24 +314,24 @@ export const MOCK_TOURS: Tour[] = [
     duration: '11 Days',
     location: 'Across Nepal',
     imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1766502395/kpltcn_pcimgs.jpg', 1200),
-    description: "The ultimate cross-country odyssey. Natural beauty, world heritage sites, and historical monuments across 6 famous cities.",
+    description: "The ultimate cross-country odyssey covering the major tourist hubs of Nepal.",
     highlights: [
-      'Trip around all world heritage sites',
-      'Lumbini - Sacred birthplace of Lord Buddha',
-      'Jeep safari in Chitwan National Park',
+      'Visit all world heritage sites',
+      'Lumbini - Birthplace of Buddha',
+      'Safari in Chitwan',
       'Palpa Rani Mahal and Tansen history',
-      'Panoramic Himalayas in Sarangkot Pokhara'
+      'Panoramic Himalayas in Sarangkot'
     ],
     itinerary: [
-      { day: 'Day 1-2', activity: 'Arrival and Kathmandu sightseeing (Swayambhu, Pashupati, Boudha).' },
-      { day: 'Day 3', activity: 'Kathmandu to Chitwan. Jungle safari and activities.' },
-      { day: 'Day 4', activity: 'Chitwan to Lumbini. Explore Maya Devi Temple.' },
-      { day: 'Day 5', activity: 'Lumbini to Palpa. Visit Rani Mahal and Tansen.' },
-      { day: 'Day 6-7', activity: 'Palpa to Pokhara. Boat at Phewa Lake and sightseeing.' },
-      { day: 'Day 8-9', activity: 'Pokhara to Bandipur and return towards Kathmandu via Manakamana.' },
-      { day: 'Day 10-11', activity: 'Bhaktapur and Nagarkot sunset tour. Airport drop.' }
+      { day: 'Day 1-2', activity: 'Kathmandu sightseeing.' },
+      { day: 'Day 3', activity: 'Drive to Chitwan.' },
+      { day: 'Day 4', activity: 'Drive to Lumbini.' },
+      { day: 'Day 5', activity: 'Visit Palpa and Tansen.' },
+      { day: 'Day 6-7', activity: 'Pokhara sightseeing and Sarangkot.' },
+      { day: 'Day 8-10', activity: 'Bandipur and Nagarkot.' },
+      { day: 'Day 11', activity: 'Final departure.' }
     ],
-    locationDetails: [{ name: 'Rani Mahal', description: 'Historic palace in Palpa built on the banks of the Gandaki River.' }]
+    locationDetails: [{ name: 'Lumbini', description: 'The sacred birthplace of Lord Buddha.' }]
   },
   {
     id: 'ktm-nagarkot-tour-5d',
@@ -357,20 +339,20 @@ export const MOCK_TOURS: Tour[] = [
     duration: '5 Days',
     location: 'Heritage & Hilltop',
     imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1766504035/Nagarkot-1_y88xx0.jpg', 1200),
-    description: "The ideal way to see Kathmandu Valley medieval cities and the Everest vistas in Nagarkot.",
+    description: "See the medieval cities of the Kathmandu Valley and the Everest vistas in Nagarkot.",
     highlights: [
       'Three medieval cities: KTM, Patan, Bhaktapur',
-      'Nagarkot sunrise vistas of Mount Everest',
-      '2,000 years old Swayambhunath chaitya',
-      'UNESCO Heritage sites throughout the valley'
+      'Nagarkot sunrise vistas of Everest',
+      '2,000 years old Swayambhunath',
+      'UNESCO Heritage sites'
     ],
     itinerary: [
-      { day: 'Day 1-2', activity: 'Arrival. Visit Swayambhu, Patan Durbar Sq, and Golden Temple.' },
-      { day: 'Day 3', activity: 'Nagarkot Sunrise. Changu Narayan ancient temple visit.' },
-      { day: 'Day 4', activity: 'Pashupati, Boudha and Kathmandu Durbar Square exploration.' },
-      { day: 'Day 5', activity: 'Thamel shopping and airport drop.' }
+      { day: 'Day 1-2', activity: 'Visit Swayambhu, Patan and Kathmandu city.' },
+      { day: 'Day 3', activity: 'Nagarkot Sunrise and Bhaktapur exploration.' },
+      { day: 'Day 4', activity: 'Pashupati and Boudha.' },
+      { day: 'Day 5', activity: 'Departure.' }
     ],
-    locationDetails: [{ name: 'Bhaktapur', description: 'The capital of Nepal until the 15th century during the Malla Empire.' }]
+    locationDetails: [{ name: 'Nagarkot', description: 'Hill station famous for its Himalayan panoramas.' }]
   },
   {
     id: 'ktm-bandipur-pokhara-7d',
@@ -378,20 +360,20 @@ export const MOCK_TOURS: Tour[] = [
     duration: '7 Days',
     location: 'Scenic Central',
     imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1766502394/kabapo_uif6ci.jpg', 1200),
-    description: "Explore the lake city of Pokhara and the traditional village of Bandipur. Nature beauty meets Newari culture.",
+    description: "Explore the lake city of Pokhara and the traditional Newari village of Bandipur.",
     highlights: [
-      'Pokhara at the lap of Annapurna range',
-      'Bandipur Newari hospitality and architecture',
-      'World Peace Stupa and Phewa Lake boating',
-      'Ancient heritage of Kathmandu Buddhist culture'
+      'Pokhara at the lap of Annapurna',
+      'Bandipur Newari architecture',
+      'World Peace Stupa and Phewa Lake',
+      'Kathmandu Buddhist culture'
     ],
     itinerary: [
-      { day: 'Day 1-2', activity: 'Arrival. Discover history and culture of Kathmandu valley.' },
-      { day: 'Day 3', activity: 'Drive KTM to Bandipur. Explore caves and cultural places.' },
-      { day: 'Day 4-5', activity: 'Bandipur to Pokhara. Full day caves, museums and boating.' },
-      { day: 'Day 6-7', activity: 'Return drive and final goodbye.' }
+      { day: 'Day 1-2', activity: 'Kathmandu valley exploration.' },
+      { day: 'Day 3', activity: 'Drive to Bandipur.' },
+      { day: 'Day 4-6', activity: 'Pokhara sightseeing and relaxation.' },
+      { day: 'Day 7', activity: 'Return to Kathmandu.' }
     ],
-    locationDetails: [{ name: 'Bandipur', description: 'A hilltop settlement with its preserved traditional architecture.' }]
+    locationDetails: [{ name: 'Bandipur', description: 'A hilltop settlement with preserved traditional architecture.' }]
   },
   {
     id: 'manakamana-darshan-day-tour',
@@ -399,13 +381,13 @@ export const MOCK_TOURS: Tour[] = [
     duration: 'Day Tour',
     location: 'Gorkha, Nepal',
     imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1766503892/manakamana_eihls8.jpg', 1200),
-    description: 'Manakamana is a popular Hindu pilgrimage site at 1,300 m. Dedicated to Goddess Bhagwati, believed to fulfill wishes.',
+    description: 'Manakamana is a popular Hindu pilgrimage site believed to fulfill the wishes of its devotees.',
     highlights: ['Exciting Cable Car ride', 'Views of Mt. Manaslu', 'Traditional Pagoda-style temple'],
     itinerary: [
       { day: 'Morning', activity: 'Drive to Kurintar. Cable car ride to the shrine.' },
-      { day: 'Mid-day', activity: 'Worship and hilltop views. Return to KTM.' }
+      { day: 'Mid-day', activity: 'Worship and return to Kathmandu.' }
     ],
-    locationDetails: [{ name: 'Kurintar', description: 'Gateway for the cable car aerial journey.' }]
+    locationDetails: [{ name: 'Kurintar', description: 'The base station for the Manakamana cable car.' }]
   },
   {
     id: 'sankhu-nagarkot-changu-narayan-tour',
@@ -413,10 +395,10 @@ export const MOCK_TOURS: Tour[] = [
     duration: 'Day Tour',
     location: 'Nagarkot & Bhaktapur',
     imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1766502395/sanach_iqtqqf.jpg', 1200),
-    description: 'Visit ancient Sankhu, Nagarkot for mountain views, and Changu Narayan UNESCO heritage.',
+    description: 'Visit ancient Sankhu, Nagarkot for mountain views, and the oldest temple in Nepal.',
     highlights: ['Ancient historical Sankhu town', 'Nagarkot sunrise vistas', 'Oldest Changu Narayan temple'],
     itinerary: [{ day: 'Day Tour', activity: 'KTM to Sankhu, then Nagarkot, final stop Changu Narayan.' }],
-    locationDetails: [{ name: 'Sankhu', description: 'Historical Newari town with Bajrayogini temple.' }]
+    locationDetails: [{ name: 'Changu Narayan', description: 'The oldest Hindu temple in the Kathmandu valley.' }]
   },
   {
     id: 'dakshinkali-pharping-kirtipur-full',
@@ -424,10 +406,10 @@ export const MOCK_TOURS: Tour[] = [
     duration: 'Full Day',
     location: 'South Kathmandu',
     imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1766502394/daphki_gpq66g.jpg', 1200),
-    description: 'A deep dive into the spiritual southwest. Explore sacred shrines and ancient Newari cities.',
+    description: 'A deep dive into the spiritual southwest. Explore sacred shrines and ancient cities.',
     highlights: ['Dakshinkali sacred shrine', 'Pharping monasteries', 'Kirtipur hilltop vistas'],
     itinerary: [{ day: 'Full Day', activity: 'Morning Dakshinkali. Afternoon Pharping & Kirtipur.' }],
-    locationDetails: [{ name: 'Kirtipur', description: 'Strategic hilltop with ancient temples.' }]
+    locationDetails: [{ name: 'Dakshinkali', description: 'Sacred temple dedicated to the goddess Kali.' }]
   },
   {
     id: 'sanga-bhaktapur-patan-tour',
@@ -435,10 +417,10 @@ export const MOCK_TOURS: Tour[] = [
     duration: 'Day Tour',
     location: 'Valley Exploration',
     imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1766502394/sabhpa_nynqdu.jpg', 1200),
-    description: 'See the world’s 2nd tallest Shiva statue and the historic squares of the valley.',
+    description: 'See the world’s second tallest Shiva statue and the historic squares of the valley.',
     highlights: ['Sanga Mahadev Statue (143ft)', 'Bhaktapur Newari art', 'Patan museum and squares'],
     itinerary: [{ day: 'Day Tour', activity: 'Sanga first, then Bhaktapur and Patan squares.' }],
-    locationDetails: [{ name: 'Sanga', description: 'Home to the massive Shiva statue.' }]
+    locationDetails: [{ name: 'Sanga Mahadev', description: 'Home to the massive 143-foot Shiva statue.' }]
   },
   {
     id: 'chandragiri-swayambhu-ktm-tour',
@@ -446,10 +428,10 @@ export const MOCK_TOURS: Tour[] = [
     duration: 'Day Tour',
     location: 'Kathmandu Valley',
     imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1766502393/csd_vckxlw.jpg', 1200),
-    description: 'Hilltop views via cable car followed by heritage at Monkey Temple and city center.',
+    description: 'Hilltop views via cable car followed by heritage at the Monkey Temple and city center.',
     highlights: ['Chandragiri Cable Car', 'Monkey Temple panoramas', 'Historic Durbar Square'],
     itinerary: [{ day: 'Day Tour', activity: 'Morning Chandragiri. Afternoon Swayambhu & KTM center.' }],
-    locationDetails: [{ name: 'Chandragiri Hill', description: 'Cable car ride with mountain panoramas.' }]
+    locationDetails: [{ name: 'Chandragiri', description: 'Cable car destination offering views of the entire valley.' }]
   },
   {
     id: 'boudhanath-pashupati-doleshwor-tour',
@@ -457,13 +439,13 @@ export const MOCK_TOURS: Tour[] = [
     duration: 'Day Tour',
     location: 'Religious Circuit',
     imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1766501698/1_gu6hvs.jpg', 1200),
-    description: 'Visit major destinations of Kathmandu & Bhaktapur city. Recommended for all Hindu and Buddhist seekers.',
+    description: 'Visit major destinations of Kathmandu & Bhaktapur city. Recommended for all spiritual seekers.',
     highlights: ['Largest Stupa in Nepal', 'Lord Shiva’s Sacred Pashupati', 'Kedarnath head connection'],
     itinerary: [
-      { day: 'Morning', activity: 'Visit Boudhanath Stupa and Tibetan markets.' },
-      { day: 'Mid-day', activity: 'Pashupatinath Darshan and Doleshwor Mahadev.' }
+      { day: 'Morning', activity: 'Visit Boudhanath Stupa and Pashupatinath.' },
+      { day: 'Afternoon', activity: 'Doleshwor Mahadev worship.' }
     ],
-    locationDetails: [{ name: 'Doleshwor', description: 'Important holy temple in Suryabinayak.' }]
+    locationDetails: [{ name: 'Boudhanath', description: 'The center of Tibetan Buddhism in Nepal.' }]
   },
   {
     id: 'muktinath-jeep-tour-5-days',
@@ -471,20 +453,20 @@ export const MOCK_TOURS: Tour[] = [
     duration: '5 Days',
     location: 'Mustang, Nepal',
     imageUrl: optimizeUrl('https://res.cloudinary.com/dolg49ujj/image/upload/v1766503744/muktinath_e9txvl.jpg', 1200),
-    description: "Are you looking a Jeep rental service in kathmandu for Muktinath Jeep Tour? Muktinath temple, at an elevation of 3,800 m is a sacred Hindu and Buddhist pilgrimage site in the Mustang district. 4 nights 5 days Muktinath tour is a perfect short family vacation trip close to nature and culture.",
+    description: "A relaxed 5-day version of the Muktinath pilgrimage including a stop in Pokhara.",
     highlights: [
-      'Highest-situated Muktinath temple at 3,800 m',
-      'Lord Vishnu temple, 108 water springs, perennial burning flame',
-      'Scenic drives and natural beauty of Mustang',
-      'Views of Annapurna, Dhaulagiri, Nilgiri'
+      'Highest-situated Muktinath temple',
+      'Lord Vishnu temple and 108 springs',
+      'Scenic drives through Mustang',
+      'Views of Annapurna and Dhaulagiri'
     ],
     itinerary: [
-      { day: 'Day 1', activity: 'Drive from Kathmandu to Pokhara. Explore Lakeside.' },
-      { day: 'Day 2', activity: 'Drive from Pokhara to Jomsom. Pass through scenic villages.' },
-      { day: 'Day 3', activity: 'Drive Jomsom to Muktinath (3800 m) and return to Tatopani.' },
+      { day: 'Day 1', activity: 'Drive from Kathmandu to Pokhara.' },
+      { day: 'Day 2', activity: 'Drive from Pokhara to Jomsom.' },
+      { day: 'Day 3', activity: 'Drive Jomsom to Muktinath and return to Tatopani.' },
       { day: 'Day 4', activity: 'Drive Tatopani back to Pokhara.' },
       { day: 'Day 5', activity: 'Return journey to Kathmandu.' }
     ],
-    locationDetails: [{ name: 'Jomsom', description: 'Gateway to Upper Mustang and spiritual lands.' }]
+    locationDetails: [{ name: 'Jomsom', description: 'Gateway to the spiritual lands of Upper Mustang.' }]
   }
 ];

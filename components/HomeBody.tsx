@@ -6,7 +6,7 @@ import BookingProcess from './BookingProcess';
 import AboutUs from './AboutUs';
 import Team from './Team';
 import CustomerSupport from './CustomerSupport';
-import { MOCK_VEHICLES } from '../constants';
+import { MOCK_VEHICLES } from '../constants/vehicles';
 import { Vehicle } from '../types';
 
 interface HomeBodyProps {
