@@ -138,19 +138,19 @@ function App() {
 
   useEffect(() => {
     const titles: Record<string, string> = {
-      home: 'AnyTimeVehicleService | Vehicle Rental & Tours and Travels Nepal',
-      listing: 'Our Fleet | Rent Cars, Vans, Hiaces, Jeeps & Buses in Nepal',
-      tours: 'Signature Tours | Nepal Travel Packages & Day Trips',
-      'tour-detail': 'Tour Details | ATVS Nepal',
-      rates: 'Rental Rates | Vehicle Hire Costs Nepal 2024',
-      about: 'About Us | Premier Vehicle Rental & Travel Agency Kathmandu',
-      terms: 'Terms of Service | ATVS Nepal',
-      privacy: 'Privacy Policy | ATVS Nepal',
-      'booking-policy': 'Booking Policy | ATVS Nepal',
-      concierge: 'Concierge Services | Luxury Travel Nepal',
-      login: 'Client Login | ATVS',
-      register: 'Join ATVS Membership',
-      account: 'Account Dashboard | ATVS'
+      home: 'Best Car Rental in Nepal | Hire SUV, Van & Luxury Cars in Kathmandu - ATVS',
+      listing: 'Our Fleet | Car, Jeep & Van Rental Nepal - AnyTimeVehicleService',
+      tours: 'Nepal Tour Packages | Jeep Tours & Travels Nepal - ATVS',
+      'tour-detail': 'Tour Details | Nepal Adventure Packages - ATVS',
+      rates: 'Vehicle Rental Rates Nepal 2024 | Car & Jeep Hire Costs',
+      about: 'About Us | 20+ Years of Excellence in Nepal Vehicle Rental',
+      terms: 'Terms of Service | ATVS Nepal Vehicle Hire',
+      privacy: 'Privacy Policy | AnyTimeVehicleService Nepal',
+      'booking-policy': 'Booking Policy | Vehicle Rental Guidelines Nepal',
+      concierge: 'Concierge Services | Luxury Car & Jeep Service Nepal',
+      login: 'Client Login | ATVS Vehicle Portal',
+      register: 'Join ATVS | Premium Vehicle Rental Membership',
+      account: 'Account Dashboard | My Rental Trips - ATVS'
     };
 
     document.title = titles[activePage] || 'AnyTimeVehicleService | Vehicle Rental Nepal';
