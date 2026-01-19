@@ -18,6 +18,7 @@ const Concierge = lazy(() => import('./components/Concierge'));
 const Login = lazy(() => import('./components/Login'));
 const Register = lazy(() => import('./components/Register'));
 const Account = lazy(() => import('./components/Account'));
+const AboutUs = lazy(() => import('./components/AboutUs'));
 
 // Feature Level Lazy Loading
 const HomeBody = lazy(() => import('./components/HomeBody'));
@@ -45,7 +46,7 @@ function App() {
   const [session, setSession] = useState<Session | null>(null);
   const [loadAIAssistant, setLoadAIAssistant] = useState(false);
 
-  // Interaction-based GTM Loading for 0-footprint during initial audit
+  // Interaction-based GTM Loading
   useEffect(() => {
     let gtmLoaded = false;
     const loadGTM = () => {
@@ -66,7 +67,6 @@ function App() {
         gtag('config', 'G-3J3PHXYMSJ');
       };
       
-      // Cleanup listeners
       window.removeEventListener('scroll', loadGTM);
       window.removeEventListener('mousemove', loadGTM);
       window.removeEventListener('touchstart', loadGTM);
@@ -255,6 +255,7 @@ function App() {
           )}
 
           {activePage === 'rates' && <RateList />}
+          {activePage === 'about' && <AboutUs standalone />}
           {activePage === 'account' && session && <Account session={session} onNavigate={handleNavigate} />}
           {activePage === 'terms' && <TermsOfService />}
           {activePage === 'privacy' && <PrivacyPolicy />}
@@ -267,11 +268,10 @@ function App() {
         <Statistics />
       </Suspense>
 
-      {/* Truly lazy AI Assistant - only loaded when button is interacted with */}
       {!loadAIAssistant ? (
         <button
           onClick={() => setLoadAIAssistant(true)}
-          onMouseEnter={() => setLoadAIAssistant(true)} // Pre-fetch on hover
+          onMouseEnter={() => setLoadAIAssistant(true)} 
           className="fixed bottom-8 right-8 z-50 p-4 shadow-2xl bg-stone-900 text-amber-500 hover:bg-black transition-all duration-300 border border-white/10"
         >
           <Sparkles className="h-6 w-6" />
