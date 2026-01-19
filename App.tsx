@@ -19,6 +19,7 @@ const Login = lazy(() => import('./components/Login'));
 const Register = lazy(() => import('./components/Register'));
 const Account = lazy(() => import('./components/Account'));
 const AboutUs = lazy(() => import('./components/AboutUs'));
+const FAQ = lazy(() => import('./components/FAQ'));
 
 // Feature Level Lazy Loading
 const HomeBody = lazy(() => import('./components/HomeBody'));
@@ -90,7 +91,7 @@ function App() {
   useEffect(() => {
     const handleLocationChange = () => {
       const path = window.location.pathname.replace(/^\/|\/$/g, '') || 'home';
-      const validPages = ['home', 'listing', 'tours', 'rates', 'about', 'terms', 'privacy', 'booking-policy', 'concierge', 'login', 'register', 'account'];
+      const validPages = ['home', 'listing', 'tours', 'rates', 'about', 'terms', 'privacy', 'booking-policy', 'concierge', 'login', 'register', 'account', 'faq'];
       
       if (validPages.includes(path)) {
         setActivePage(path);
@@ -150,7 +151,8 @@ function App() {
       concierge: 'Concierge Services | Luxury Car & Jeep Service Nepal',
       login: 'Client Login | ATVS Vehicle Portal',
       register: 'Join ATVS | Premium Vehicle Rental Membership',
-      account: 'Account Dashboard | My Rental Trips - ATVS'
+      account: 'Account Dashboard | My Rental Trips - ATVS',
+      faq: 'FAQ | Vehicle Rental and Tour Questions Nepal - ATVS'
     };
 
     document.title = titles[activePage] || 'AnyTimeVehicleService | Vehicle Rental Nepal';
@@ -256,6 +258,7 @@ function App() {
 
           {activePage === 'rates' && <RateList />}
           {activePage === 'about' && <AboutUs standalone />}
+          {activePage === 'faq' && <FAQ />}
           {activePage === 'account' && session && <Account session={session} onNavigate={handleNavigate} />}
           {activePage === 'terms' && <TermsOfService />}
           {activePage === 'privacy' && <PrivacyPolicy />}
@@ -320,8 +323,9 @@ function App() {
             </ul>
           </div>
           <div>
-            <h4 className="text-white font-bold uppercase tracking-widest text-xs mb-6">Legal</h4>
+            <h4 className="text-white font-bold uppercase tracking-widest text-xs mb-6">Support</h4>
             <ul className="space-y-4 text-sm font-medium">
+              <li><button onClick={() => handleNavigate('faq')} className="hover:text-amber-500 transition-colors">FAQ</button></li>
               <li><button onClick={() => handleNavigate('booking-policy')} className="hover:text-amber-500 transition-colors">Booking Policy</button></li>
               <li><button onClick={() => handleNavigate('terms')} className="hover:text-amber-500 transition-colors">Terms of Service</button></li>
               <li><button onClick={() => handleNavigate('privacy')} className="hover:text-amber-500 transition-colors">Privacy Policy</button></li>

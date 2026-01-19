@@ -1,5 +1,12 @@
 import React from 'react';
-import { CheckCircle2, Award, ShieldCheck, Heart, Zap, Scale } from 'lucide-react';
+import { 
+  CheckCircle2, 
+  Award, 
+  ShieldCheck, 
+  Heart, 
+  Zap, 
+  Scale
+} from 'lucide-react';
 
 interface AboutUsProps {
   standalone?: boolean;
@@ -107,7 +114,7 @@ const AboutUs: React.FC<AboutUsProps> = ({ standalone = false }) => {
             </div>
           </div>
 
-          {/* New Core Values Section */}
+          {/* Core Values Section */}
           <div className="mb-24">
             <div className="text-center mb-16">
               <span className="text-amber-700 font-bold tracking-widest text-xs uppercase mb-3 block">Foundation of Trust</span>
